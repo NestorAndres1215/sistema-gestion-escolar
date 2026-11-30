@@ -8,6 +8,7 @@
 | Frontend | Angular |
 | Base de datos | MySQL |
 | Caché y almacenamiento en memoria | Redis |
+| Documentación de API | Swagger / OpenAPI |
 | Contenedores | Docker |
 | Orquestación de servicios | Docker Compose |
 
@@ -89,5 +90,3 @@ docker compose restart redis
 ```bash
 docker compose down
 ```
-
-
