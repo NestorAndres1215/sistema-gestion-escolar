@@ -1,5 +1,16 @@
 # Sistema de Gestión Escolar
 
+## Tecnologías utilizadas
+
+| Componente | Tecnología |
+|---|---|
+| Backend | Spring Boot |
+| Frontend | Angular |
+| Base de datos | MySQL |
+| Caché y almacenamiento en memoria | Redis |
+| Contenedores | Docker |
+| Orquestación de servicios | Docker Compose |
+
 ## Configuración de Redis con Docker
 
 Redis se ejecuta mediante Docker Compose utilizando la imagen `redis:7-alpine`.
@@ -78,7 +89,5 @@ docker compose restart redis
 ```bash
 docker compose down
 ```
-
-El volumen `redis_data` se conserva al ejecutar `docker compose down`.
 
 
