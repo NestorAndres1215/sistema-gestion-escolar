@@ -1,4 +1,8 @@
 package com.colegio.gestionescolar.shared.security.port;
 
-public class TokenAuthenticationPort {
+import org.springframework.security.core.userdetails.UserDetails;
+
+public interface TokenAuthenticationPort {
+
+    UserDetails authenticate(String token);
 }

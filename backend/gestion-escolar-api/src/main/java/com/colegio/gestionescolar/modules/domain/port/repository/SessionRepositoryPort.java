@@ -1,7 +1,24 @@
-package com.colegio.gestionescolar.modules.domain.port;
+package com.colegio.gestionescolar.modules.domain.port.repository;
 
+import com.colegio.gestionescolar.modules.domain.enums.StateEnum;
 import com.colegio.gestionescolar.modules.domain.model.Session;
+import java.util.List;
+import java.util.Optional;
 
 public interface SessionRepositoryPort {
-    Session findById(Long id);
+    Optional<Session>  findById(Long id);
+
+    List<Session> findByUserId(Long userId);
+
+    List<Session> findByUserIdAndStatus(
+            Long userId,
+            StateEnum status
+    );
+
+    Optional<Session> findByIdAndUserId(
+            Long id,
+            Long userId
+    );
+
+    Session save (Session session);
 }

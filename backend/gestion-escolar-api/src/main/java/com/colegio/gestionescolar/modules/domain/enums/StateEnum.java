@@ -1,4 +1,4 @@
-package com.colegio.gestionescolar.modules.user.domain.enums;
+package com.colegio.gestionescolar.modules.domain.enums;
 public enum StateEnum {
     ACTIVE,
     INACTIVE,

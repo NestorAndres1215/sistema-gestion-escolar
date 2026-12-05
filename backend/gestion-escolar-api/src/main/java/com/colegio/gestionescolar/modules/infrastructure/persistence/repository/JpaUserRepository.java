@@ -1,5 +1,7 @@
-package com.colegio.gestionescolar.modules.infrastructure.adapter.out.persistence.repository;
-import com.colegio.gestionescolar.modules.infrastructure.adapter.out.persistence.entity.UserEntity;
+
+package com.colegio.gestionescolar.modules.infrastructure.persistence.repository;
+
+import com.colegio.gestionescolar.modules.infrastructure.persistence.entity.UserEntity;
 import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
@@ -9,6 +11,14 @@ import java.util.List;
 import java.util.Optional;
 
 public interface JpaUserRepository extends JpaRepository<UserEntity, Long> {
+
+    @Override
+    @EntityGraph(attributePaths = {
+            "status",
+            "roles",
+            "roles.permissions"
+    })
+    Optional<UserEntity> findById(Long id);
 
     Optional<UserEntity> findByEmail(String email);
 
@@ -27,5 +37,4 @@ public interface JpaUserRepository extends JpaRepository<UserEntity, Long> {
     })
     @Query("SELECT DISTINCT u FROM UserEntity u WHERE u.username = :username")
     Optional<UserEntity> findByUsername(@Param("username") String username);
-
 }

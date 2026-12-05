@@ -1,4 +1,24 @@
 package com.colegio.gestionescolar.modules.application.dto.response;
 
-public record UserResponse() {
-}
+import java.time.LocalDateTime;
+import java.util.Set;
+
+public record UserResponse(
+
+        Long id,
+
+        String name,
+
+        String username,
+
+        String email,
+
+        String status,
+
+        Set<String> roles,
+
+        LocalDateTime createdAt,
+
+        LocalDateTime updatedAt
+
+) {}

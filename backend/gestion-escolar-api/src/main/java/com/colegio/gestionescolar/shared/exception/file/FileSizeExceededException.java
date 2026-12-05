@@ -1,4 +1,4 @@
-package com.colegio.gestionescolar.shared.exception;
+package com.colegio.gestionescolar.shared.exception.file;
 
 /**
  * Se utiliza cuando un archivo supera el tamaño máximo permitido.

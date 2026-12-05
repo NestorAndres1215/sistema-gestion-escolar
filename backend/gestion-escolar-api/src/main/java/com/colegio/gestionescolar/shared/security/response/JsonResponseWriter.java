@@ -4,7 +4,7 @@ import jakarta.servlet.http.HttpServletResponse;
 
 import java.io.IOException;
 
-public interface HttpResponseWriter {
+public interface JsonResponseWriter {
 
     void write(HttpServletResponse response, Object body) throws IOException;
 

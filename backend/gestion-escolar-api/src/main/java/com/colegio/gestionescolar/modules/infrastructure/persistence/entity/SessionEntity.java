@@ -1,9 +1,8 @@
-package com.colegio.gestionescolar.modules.infrastructure.adapter.out.persistence.entity;
+package com.colegio.gestionescolar.modules.infrastructure.persistence.entity;
 
 import com.colegio.gestionescolar.modules.domain.enums.StateEnum;
 import jakarta.persistence.*;
 import lombok.*;
-import org.hibernate.annotations.UuidGenerator;
 
 import java.time.LocalDateTime;
 
@@ -17,9 +16,8 @@ import java.time.LocalDateTime;
 public class SessionEntity {
 
     @Id
-    @UuidGenerator
-    @Column(length = 36, updatable = false, nullable = false)
-    private String id;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id", nullable = false)

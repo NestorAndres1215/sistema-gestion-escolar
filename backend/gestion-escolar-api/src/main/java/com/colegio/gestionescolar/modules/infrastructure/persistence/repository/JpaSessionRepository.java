@@ -1,23 +1,49 @@
-package com.colegio.gestionescolar.modules.infrastructure.adapter.out.persistence.repository;
+
+package com.colegio.gestionescolar.modules.infrastructure.persistence.repository;
 
 import com.colegio.gestionescolar.modules.domain.enums.StateEnum;
-import com.colegio.gestionescolar.modules.infrastructure.adapter.out.persistence.entity.SessionEntity;
+import com.colegio.gestionescolar.modules.infrastructure.persistence.entity.SessionEntity;
+import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;
 import java.util.Optional;
 
-public interface JpaSessionRepository extends JpaRepository<SessionEntity, String> {
+public interface JpaSessionRepository extends JpaRepository<SessionEntity, Long> {
 
+
+    @EntityGraph(attributePaths = {
+            "user",
+            "user.status",
+            "user.roles",
+            "user.roles.permissions"
+    })
+    Optional<SessionEntity> findById(Long id);
+
+    @EntityGraph(attributePaths = {
+            "user",
+            "user.status",
+            "user.roles"
+    })
     List<SessionEntity> findByUserId(Long userId);
 
+    @EntityGraph(attributePaths = {
+            "user",
+            "user.status",
+            "user.roles"
+    })
     List<SessionEntity> findByUserIdAndStatus(
             Long userId,
             StateEnum status
     );
 
+    @EntityGraph(attributePaths = {
+            "user",
+            "user.status",
+            "user.roles"
+    })
     Optional<SessionEntity> findByIdAndUserId(
-            String id,
+            Long id,
             Long userId
     );
 
@@ -25,5 +51,4 @@ public interface JpaSessionRepository extends JpaRepository<SessionEntity, Strin
             Long userId,
             StateEnum status
     );
-
 }

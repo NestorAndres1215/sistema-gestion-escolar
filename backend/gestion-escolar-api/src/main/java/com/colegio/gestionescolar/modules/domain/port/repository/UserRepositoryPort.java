@@ -1,4 +1,4 @@
-package com.colegio.gestionescolar.modules.domain.port;
+package com.colegio.gestionescolar.modules.domain.port.repository;
 
 import com.colegio.gestionescolar.modules.domain.model.User;
 import org.springframework.data.domain.Page;
@@ -16,15 +16,15 @@ public interface UserRepositoryPort {
 
     Optional<User> findByUsername(String username);
 
-    Page<User> getByStatus(String status, String search, Pageable pageable);
+    Optional<User> findByUsernameOrEmail(String username, String email);
 
-    List<User> search(String search, int limit);
-
-    List<User> findRandom(int limit);
-
-    User save (User user);
+    boolean existsByUsername(String username);
 
     boolean existsByEmail(String email);
 
-    boolean existsByUsername(String username);
+    List<User> findByStatusName(String name);
+
+    User save (User user);
+
+
 }

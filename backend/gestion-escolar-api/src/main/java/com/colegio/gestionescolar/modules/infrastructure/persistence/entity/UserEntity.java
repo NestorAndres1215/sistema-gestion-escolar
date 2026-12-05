@@ -1,4 +1,4 @@
-package com.colegio.gestionescolar.modules.infrastructure.adapter.out.persistence.entity;
+package com.colegio.gestionescolar.modules.infrastructure.persistence.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
@@ -31,7 +31,7 @@ public class UserEntity {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "status_id", nullable = false)
-    private UserStatusEntity estado;
+    private UserStatusEntity status;
 
     @ManyToMany(fetch = FetchType.LAZY)
     @JoinTable(

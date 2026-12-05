@@ -1,4 +1,10 @@
 package com.colegio.gestionescolar.modules.application.dto.response;
 
-public class AuthResponse {
-}
+
+public record AuthResponse(
+
+        UserResponse usuario,
+
+        TokenResponse tokenResponse
+
+) {}

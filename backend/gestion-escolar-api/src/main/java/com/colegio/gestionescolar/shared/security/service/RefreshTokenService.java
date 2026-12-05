@@ -1,13 +1,12 @@
-package com.colegio.gestionescolar.shared.security;
+
+package com.colegio.gestionescolar.shared.security.service;
 
 import com.colegio.gestionescolar.shared.exception.general.UnauthorizedException;
-import com.colegio.gestionescolar.shared.exception.service.ServiceUnavailableException;
 import com.colegio.gestionescolar.shared.security.port.RefreshTokenPort;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.data.redis.core.script.DefaultRedisScript;
-import org.springframework.dao.DataAccessException;
 import org.springframework.stereotype.Service;
 
 import java.nio.charset.StandardCharsets;
@@ -17,7 +16,6 @@ import java.security.SecureRandom;
 import java.time.Duration;
 import java.util.Base64;
 import java.util.List;
-import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
@@ -31,7 +29,7 @@ public class RefreshTokenService implements RefreshTokenPort {
     private long refreshTokenExpiration;
 
     @Override
-    public String generate(String sessionId) {
+    public String generate(Long sessionId) {
 
         String refreshToken = buildToken(sessionId);
 
@@ -42,13 +40,12 @@ public class RefreshTokenService implements RefreshTokenPort {
         );
 
         return refreshToken;
-
     }
 
     @Override
-    public String rotate(String sessionId, String currentRefreshToken) {
+    public String rotate(Long sessionId, String currentRefreshToken) {
 
-        String tokenSessionId = extractSessionId(currentRefreshToken);
+        Long tokenSessionId = extractSessionId(currentRefreshToken);
 
         if (!tokenSessionId.equals(sessionId)) {
             throw new UnauthorizedException("Refresh token inválido");
@@ -56,8 +53,22 @@ public class RefreshTokenService implements RefreshTokenPort {
 
         String newRefreshToken = buildToken(sessionId);
 
-        String currentHash = calculateHash(currentRefreshToken);
-        String newHash = calculateHash(newRefreshToken);
+        Long result = redisTemplate.execute(
+                createRotationScript(),
+                List.of(buildKey(sessionId)),
+                calculateHash(currentRefreshToken),
+                calculateHash(newRefreshToken),
+                String.valueOf(refreshTokenExpiration)
+        );
+
+        if (!Long.valueOf(1).equals(result)) {
+            throw new UnauthorizedException("Refresh token inválido o expirado");
+        }
+
+        return newRefreshToken;
+    }
+
+    private DefaultRedisScript<Long> createRotationScript() {
 
         String script = """
                 local actual = redis.call('GET', KEYS[1])
@@ -79,30 +90,11 @@ public class RefreshTokenService implements RefreshTokenPort {
         redisScript.setScriptText(script);
         redisScript.setResultType(Long.class);
 
-        try {
-
-            Long result = redisTemplate.execute(
-                    redisScript,
-                    List.of(buildKey(sessionId)),
-                    currentHash,
-                    newHash,
-                    String.valueOf(refreshTokenExpiration)
-            );
-
-            if (Long.valueOf(1).equals(result)) {
-                return newRefreshToken;
-            }
-
-            throw new UnauthorizedException("Refresh token inválido o expirado");
-
-        } catch (DataAccessException exception) {
-
-            throw new ServiceUnavailableException("El servicio de autenticación no está disponible temporalmente");
-        }
+        return redisScript;
     }
 
     @Override
-    public String extractSessionId(String refreshToken) {
+    public Long extractSessionId(String refreshToken) {
 
         if (refreshToken == null || refreshToken.isBlank()) {
             throw new UnauthorizedException("Refresh token inválido");
@@ -120,23 +112,19 @@ public class RefreshTokenService implements RefreshTokenPort {
         String sessionId = refreshToken.substring(0, separator);
 
         try {
+            return Long.parseLong(sessionId);
 
-            UUID.fromString(sessionId);
-
-            return sessionId;
-
-        } catch (IllegalArgumentException exception) {
-
+        } catch (NumberFormatException exception) {
             throw new UnauthorizedException("Refresh token inválido");
         }
     }
 
     @Override
-    public void revoke(String sessionId) {
+    public void revoke(Long sessionId) {
         redisTemplate.delete(buildKey(sessionId));
     }
 
-    private String buildToken(String sessionId) {
+    private String buildToken(Long sessionId) {
 
         byte[] bytes = new byte[64];
 
@@ -152,7 +140,6 @@ public class RefreshTokenService implements RefreshTokenPort {
     private String calculateHash(String token) {
 
         try {
-
             MessageDigest digest = MessageDigest.getInstance("SHA-256");
 
             byte[] hash = digest.digest(
@@ -162,13 +149,14 @@ public class RefreshTokenService implements RefreshTokenPort {
             return Base64.getEncoder().encodeToString(hash);
 
         } catch (NoSuchAlgorithmException exception) {
-
-            throw new IllegalStateException("No se pudo calcular el hash del Refresh Token" );
+            throw new IllegalStateException(
+                    "No se pudo calcular el hash del Refresh Token",
+                    exception
+            );
         }
     }
 
-    private String buildKey(String sessionId) {
-
+    private String buildKey(Long sessionId) {
         return "auth:refresh:" + sessionId;
     }
 }

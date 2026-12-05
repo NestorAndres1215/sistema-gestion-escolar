@@ -1,4 +1,4 @@
-package com.colegio.gestionescolar.shared.exception;
+package com.colegio.gestionescolar.shared.exception.general;
 
 /**
  * Se utiliza cuando se intenta registrar un recurso

@@ -1,4 +1,13 @@
 package com.colegio.gestionescolar.modules.application.dto.response;
 
-public class a {
-}
+public record PermissionResponse(
+
+        Long id,
+
+        String name,
+
+        String description,
+
+        String module
+
+) {}

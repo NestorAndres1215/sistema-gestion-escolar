@@ -1,4 +1,4 @@
-package com.colegio.gestionescolar.shared.exception;
+package com.colegio.gestionescolar.shared.exception.general;
 
 /**
  * Se utiliza cuando no se encuentra el recurso solicitado.

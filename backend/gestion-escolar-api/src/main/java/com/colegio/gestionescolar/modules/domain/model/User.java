@@ -1,4 +1,4 @@
-package com.colegio.gestionescolar.modules.user.domain.model;
+package com.colegio.gestionescolar.modules.domain.model;
 
 import lombok.*;
 

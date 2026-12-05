@@ -1,4 +1,4 @@
-package com.colegio.gestionescolar.shared.exception;
+package com.colegio.gestionescolar.shared.exception.document;
 
 /**
  * Se utiliza cuando ocurre un error al generar

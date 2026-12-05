@@ -1,5 +1,5 @@
 
-package com.colegio.gestionescolar.modules.infrastructure.adapter.out.persistence.entity;
+package com.colegio.gestionescolar.modules.infrastructure.persistence.entity;
 
 import jakarta.persistence.*;
 import lombok.*;

@@ -1,6 +1,6 @@
-package com.colegio.gestionescolar.modules.user.domain.model;
+package com.colegio.gestionescolar.modules.domain.model;
 
-import com.colegio.gestionescolar.modules.user.domain.enums.StateEnum;
+import com.colegio.gestionescolar.modules.domain.enums.StateEnum;
 import lombok.*;
 
 import java.time.LocalDateTime;
@@ -12,7 +12,7 @@ import java.time.LocalDateTime;
 @Builder
 public class Session {
 
-    private String id;
+    private Long id;
 
     private User user;
 

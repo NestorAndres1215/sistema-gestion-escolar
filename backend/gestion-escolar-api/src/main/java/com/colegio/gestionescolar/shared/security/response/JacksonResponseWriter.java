@@ -9,7 +9,7 @@ import java.io.IOException;
 
 @Component
 @RequiredArgsConstructor
-public class JacksonHttpResponseWriter implements HttpResponseWriter {
+public class JacksonResponseWriter implements JsonResponseWriter {
 
     private final ObjectMapper objectMapper;
 

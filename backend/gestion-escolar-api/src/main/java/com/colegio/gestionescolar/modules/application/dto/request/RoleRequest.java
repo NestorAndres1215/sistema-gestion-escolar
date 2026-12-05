@@ -1,4 +1,4 @@
-package com.colegio.gestionescolar.modules.infrastructure.adapter.in.web.dto.request;
+package com.colegio.gestionescolar.modules.application.dto.request;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
