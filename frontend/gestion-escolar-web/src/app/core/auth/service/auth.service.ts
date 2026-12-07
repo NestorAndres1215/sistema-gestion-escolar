@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { inject, Injectable } from '@angular/core';
+import { inject, Service } from '@angular/core';
 import { catchError, Observable, of, shareReplay, Subject, tap } from 'rxjs';
 import { environment } from '../../../../environments/environment';
 import { LoginRequest } from '../models/login-response';
@@ -7,9 +7,7 @@ import { TokenResponse } from '../models/token-response';
 import { UserResponse } from '../../users/models/user-response';
 import { AuthResponse } from '../models/auth-response';
 
-@Injectable({
-  providedIn: 'root',
-})
+@Service()
 export class AuthService {
   private readonly http = inject(HttpClient);
   private readonly backendUrl = environment.apiUrl;

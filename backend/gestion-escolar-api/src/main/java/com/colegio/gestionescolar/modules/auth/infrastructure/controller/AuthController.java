@@ -1,11 +1,12 @@
+
 package com.colegio.gestionescolar.modules.infrastructure.controller;
 
 import com.colegio.gestionescolar.modules.application.dto.request.LoginRequest;
-import com.colegio.gestionescolar.modules.application.dto.request.RefreshTokenRequest;
 import com.colegio.gestionescolar.modules.application.dto.response.AuthResponse;
 import com.colegio.gestionescolar.modules.application.dto.response.TokenResponse;
 import com.colegio.gestionescolar.modules.application.dto.response.UserResponse;
 import com.colegio.gestionescolar.modules.domain.port.usecase.AuthUseCase;
+import com.colegio.gestionescolar.shared.security.port.CookiePort;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -17,33 +18,39 @@ import org.springframework.web.bind.annotation.*;
 @RequiredArgsConstructor
 public class AuthController {
 
+    private static final String REFRESH_TOKEN_COOKIE = "refresh_token";
+
     private final AuthUseCase authUseCase;
+    private final CookiePort cookiePort;
 
     @PostMapping("/login")
     public ResponseEntity<AuthResponse> login(
             @RequestBody LoginRequest request,
             HttpServletRequest httpRequest) {
 
-        try {
-            String ip = httpRequest.getRemoteAddr();
-            String userAgent = httpRequest.getHeader("User-Agent");
+        String ip = httpRequest.getRemoteAddr();
+        String userAgent = httpRequest.getHeader("User-Agent");
 
-            AuthResponse response = authUseCase.login(request, ip, userAgent);
+        AuthResponse response = authUseCase.login(request, ip, userAgent);
 
-            return ResponseEntity.ok(response);
-
-        } catch (Exception exception) {
-            exception.printStackTrace();
-            throw exception;
-        }
+        return ResponseEntity.ok(response);
     }
 
     @PostMapping("/refresh")
     public ResponseEntity<TokenResponse> refresh(
-            @RequestBody RefreshTokenRequest request) {
+            HttpServletRequest request) {
+
+        String refreshToken = cookiePort.getValue(
+                request.getCookies(),
+                REFRESH_TOKEN_COOKIE
+        );
+
+        if (refreshToken == null || refreshToken.isBlank()) {
+            throw new IllegalArgumentException("No se encontró el Refresh Token");
+        }
 
         return ResponseEntity.ok(
-                authUseCase.refresh(request)
+                authUseCase.refresh(refreshToken)
         );
     }
 

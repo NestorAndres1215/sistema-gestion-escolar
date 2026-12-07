@@ -91,6 +91,7 @@ public class AuthService implements AuthUseCase {
         String refreshToken = refreshTokenService.generate(sessionId);
 
         cookiePort.saveJwt(accessToken);
+        cookiePort.saveRefreshToken(refreshToken);
 
         TokenResponse tokens = authMapper.toTokenResponse(
                 accessToken,
@@ -101,10 +102,9 @@ public class AuthService implements AuthUseCase {
         return authMapper.toAuthResponse(user, tokens);
     }
 
-    @Override
-    public TokenResponse refresh(RefreshTokenRequest request) {
 
-        String currentRefreshToken = request.refreshToken();
+    @Override
+    public TokenResponse refresh(String currentRefreshToken) {
 
         Long sessionId = refreshTokenService.extractSessionId(currentRefreshToken);
 
@@ -151,6 +151,7 @@ public class AuthService implements AuthUseCase {
         );
 
         cookiePort.saveJwt(newAccessToken);
+        cookiePort.saveRefreshToken(newRefreshToken);
 
         session.setLastActivity(now);
 
@@ -167,6 +168,7 @@ public class AuthService implements AuthUseCase {
         );
     }
 
+
     @Override
     public void logout(Long sessionId) {
 
@@ -181,6 +183,7 @@ public class AuthService implements AuthUseCase {
         }
 
         cookiePort.deleteJwt();
+        cookiePort.deleteRefreshToken();
 
         refreshTokenService.revoke(sessionId);
         accessTokenService.revoke(sessionId);
