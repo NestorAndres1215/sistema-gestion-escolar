@@ -1,7 +1,7 @@
-package com.colegio.gestionescolar.modules.domain.port.usecase;
+package com.colegio.gestionescolar.modules.auth.domain.port.usecase;
 
-import com.colegio.gestionescolar.modules.application.dto.request.PermissionRequest;
-import com.colegio.gestionescolar.modules.application.dto.response.PermissionResponse;
+import com.colegio.gestionescolar.modules.auth.application.dto.request.PermissionRequest;
+import com.colegio.gestionescolar.modules.auth.application.dto.response.PermissionResponse;
 
 import java.util.List;
 

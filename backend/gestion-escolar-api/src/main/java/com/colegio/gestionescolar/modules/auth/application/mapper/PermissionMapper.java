@@ -1,8 +1,8 @@
-package com.colegio.gestionescolar.modules.application.mapper;
+package com.colegio.gestionescolar.modules.auth.application.mapper;
 
-import com.colegio.gestionescolar.modules.application.dto.request.PermissionRequest;
-import com.colegio.gestionescolar.modules.application.dto.response.PermissionResponse;
-import com.colegio.gestionescolar.modules.domain.model.Permission;
+import com.colegio.gestionescolar.modules.auth.application.dto.request.PermissionRequest;
+import com.colegio.gestionescolar.modules.auth.application.dto.response.PermissionResponse;
+import com.colegio.gestionescolar.modules.auth.domain.model.Permission;
 import org.springframework.stereotype.Component;
 
 @Component

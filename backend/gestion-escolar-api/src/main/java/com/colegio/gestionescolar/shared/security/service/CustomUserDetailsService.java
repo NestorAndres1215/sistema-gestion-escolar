@@ -1,8 +1,8 @@
 package com.colegio.gestionescolar.shared.security.service;
 
 
-import com.colegio.gestionescolar.modules.domain.port.repository.UserRepositoryPort;
-import com.colegio.gestionescolar.modules.domain.model.User;
+import com.colegio.gestionescolar.modules.auth.domain.port.repository.UserRepositoryPort;
+import com.colegio.gestionescolar.modules.auth.domain.model.User;
 import com.colegio.gestionescolar.shared.security.user.CustomUserDetails;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.userdetails.UserDetails;

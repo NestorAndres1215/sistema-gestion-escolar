@@ -1,6 +1,6 @@
 package com.colegio.gestionescolar.shared.security.adapter;
 
-import com.colegio.gestionescolar.modules.domain.model.User;
+import com.colegio.gestionescolar.modules.auth.domain.model.User;
 import com.colegio.gestionescolar.shared.exception.general.UnauthorizedException;
 import com.colegio.gestionescolar.shared.security.port.AuthenticationPort;
 import com.colegio.gestionescolar.shared.security.user.CustomUserDetails;

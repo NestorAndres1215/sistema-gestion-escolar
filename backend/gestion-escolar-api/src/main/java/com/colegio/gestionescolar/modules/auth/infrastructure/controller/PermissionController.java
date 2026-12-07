@@ -1,8 +1,8 @@
-package com.colegio.gestionescolar.modules.infrastructure.controller;
+package com.colegio.gestionescolar.modules.auth.infrastructure.controller;
 
-import com.colegio.gestionescolar.modules.application.dto.request.PermissionRequest;
-import com.colegio.gestionescolar.modules.application.dto.response.PermissionResponse;
-import com.colegio.gestionescolar.modules.domain.port.usecase.PermissionUseCase;
+import com.colegio.gestionescolar.modules.auth.application.dto.request.PermissionRequest;
+import com.colegio.gestionescolar.modules.auth.application.dto.response.PermissionResponse;
+import com.colegio.gestionescolar.modules.auth.domain.port.usecase.PermissionUseCase;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

@@ -96,9 +96,11 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(FileSizeExceededException.class)
     public ResponseEntity<ErrorResponse> handleFileSizeExceeded(
             FileSizeExceededException exception) {
-        return buildResponse(exception.getMessage(), HttpStatus.PAYLOAD_TOO_LARGE);
+        return buildResponse(
+                exception.getMessage(),
+                HttpStatus.CONTENT_TOO_LARGE
+        );
     }
-
     /**
      * Maneja errores cuando el formato o tipo de contenido no está permitido.
      * HTTP 415 - Unsupported Media Type.
@@ -146,7 +148,11 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(DocumentProcessingException.class)
     public ResponseEntity<ErrorResponse> handleDocumentProcessing(
             DocumentProcessingException exception) {
-        return buildResponse(exception.getMessage(), HttpStatus.UNPROCESSABLE_ENTITY);
+
+        return buildResponse(
+                exception.getMessage(),
+                HttpStatus.UNPROCESSABLE_CONTENT
+        );
     }
 
     /**

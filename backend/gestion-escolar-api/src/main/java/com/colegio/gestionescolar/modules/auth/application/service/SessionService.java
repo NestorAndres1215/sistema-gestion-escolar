@@ -1,11 +1,11 @@
-package com.colegio.gestionescolar.modules.application.service;
+package com.colegio.gestionescolar.modules.auth.application.service;
 
-import com.colegio.gestionescolar.modules.application.dto.response.SessionResponse;
-import com.colegio.gestionescolar.modules.application.mapper.SessionMapper;
-import com.colegio.gestionescolar.modules.domain.enums.StateEnum;
-import com.colegio.gestionescolar.modules.domain.model.Session;
-import com.colegio.gestionescolar.modules.domain.port.repository.SessionRepositoryPort;
-import com.colegio.gestionescolar.modules.domain.port.usecase.SessionUseCase;
+import com.colegio.gestionescolar.modules.auth.application.dto.response.SessionResponse;
+import com.colegio.gestionescolar.modules.auth.application.mapper.SessionMapper;
+import com.colegio.gestionescolar.modules.auth.domain.enums.StateEnum;
+import com.colegio.gestionescolar.modules.auth.domain.model.Session;
+import com.colegio.gestionescolar.modules.auth.domain.port.repository.SessionRepositoryPort;
+import com.colegio.gestionescolar.modules.auth.domain.port.usecase.SessionUseCase;
 import com.colegio.gestionescolar.shared.exception.general.ResourceNotFoundException;
 import com.colegio.gestionescolar.shared.security.port.RefreshTokenPort;
 import jakarta.transaction.Transactional;

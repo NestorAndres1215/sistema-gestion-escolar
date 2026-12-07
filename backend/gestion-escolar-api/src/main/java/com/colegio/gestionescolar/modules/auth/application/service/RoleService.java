@@ -1,13 +1,13 @@
-package com.colegio.gestionescolar.modules.application.service;
+package com.colegio.gestionescolar.modules.auth.application.service;
 
-import com.colegio.gestionescolar.modules.application.dto.request.RoleRequest;
-import com.colegio.gestionescolar.modules.application.dto.response.RoleResponse;
-import com.colegio.gestionescolar.modules.application.mapper.RoleMapper;
-import com.colegio.gestionescolar.modules.domain.model.Permission;
-import com.colegio.gestionescolar.modules.domain.model.Role;
-import com.colegio.gestionescolar.modules.domain.port.repository.PermissionRepositoryPort;
-import com.colegio.gestionescolar.modules.domain.port.repository.RoleRepositoryPort;
-import com.colegio.gestionescolar.modules.domain.port.usecase.RoleUseCase;
+import com.colegio.gestionescolar.modules.auth.application.dto.request.RoleRequest;
+import com.colegio.gestionescolar.modules.auth.application.dto.response.RoleResponse;
+import com.colegio.gestionescolar.modules.auth.application.mapper.RoleMapper;
+import com.colegio.gestionescolar.modules.auth.domain.model.Permission;
+import com.colegio.gestionescolar.modules.auth.domain.model.Role;
+import com.colegio.gestionescolar.modules.auth.domain.port.repository.PermissionRepositoryPort;
+import com.colegio.gestionescolar.modules.auth.domain.port.repository.RoleRepositoryPort;
+import com.colegio.gestionescolar.modules.auth.domain.port.usecase.RoleUseCase;
 import com.colegio.gestionescolar.shared.exception.general.ResourceAlreadyExistsException;
 import com.colegio.gestionescolar.shared.exception.general.ResourceNotFoundException;
 import jakarta.transaction.Transactional;

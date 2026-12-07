@@ -1,7 +1,7 @@
-package com.colegio.gestionescolar.modules.application.validator;
+package com.colegio.gestionescolar.modules.auth.application.validator;
 
-import com.colegio.gestionescolar.modules.domain.model.User;
-import com.colegio.gestionescolar.modules.domain.port.repository.UserRepositoryPort;
+import com.colegio.gestionescolar.modules.auth.domain.model.User;
+import com.colegio.gestionescolar.modules.auth.domain.port.repository.UserRepositoryPort;
 import com.colegio.gestionescolar.shared.exception.general.ResourceAlreadyExistsException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;

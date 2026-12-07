@@ -1,20 +1,19 @@
 
-package com.colegio.gestionescolar.modules.application.service;
+package com.colegio.gestionescolar.modules.auth.application.service;
 
-import com.colegio.gestionescolar.modules.application.dto.request.LoginRequest;
-import com.colegio.gestionescolar.modules.application.dto.request.RefreshTokenRequest;
-import com.colegio.gestionescolar.modules.application.dto.response.AuthResponse;
-import com.colegio.gestionescolar.modules.application.dto.response.TokenResponse;
-import com.colegio.gestionescolar.modules.application.dto.response.UserResponse;
-import com.colegio.gestionescolar.modules.application.mapper.AuthMapper;
-import com.colegio.gestionescolar.modules.application.mapper.SessionMapper;
-import com.colegio.gestionescolar.modules.application.mapper.UserMapper;
-import com.colegio.gestionescolar.modules.domain.enums.StateEnum;
-import com.colegio.gestionescolar.modules.domain.model.Session;
-import com.colegio.gestionescolar.modules.domain.model.User;
-import com.colegio.gestionescolar.modules.domain.port.repository.SessionRepositoryPort;
-import com.colegio.gestionescolar.modules.domain.port.repository.UserRepositoryPort;
-import com.colegio.gestionescolar.modules.domain.port.usecase.AuthUseCase;
+import com.colegio.gestionescolar.modules.auth.application.dto.request.LoginRequest;
+import com.colegio.gestionescolar.modules.auth.application.dto.response.AuthResponse;
+import com.colegio.gestionescolar.modules.auth.application.dto.response.TokenResponse;
+import com.colegio.gestionescolar.modules.auth.application.dto.response.UserResponse;
+import com.colegio.gestionescolar.modules.auth.application.mapper.AuthMapper;
+import com.colegio.gestionescolar.modules.auth.application.mapper.SessionMapper;
+import com.colegio.gestionescolar.modules.auth.application.mapper.UserMapper;
+import com.colegio.gestionescolar.modules.auth.domain.enums.StateEnum;
+import com.colegio.gestionescolar.modules.auth.domain.model.Session;
+import com.colegio.gestionescolar.modules.auth.domain.model.User;
+import com.colegio.gestionescolar.modules.auth.domain.port.repository.SessionRepositoryPort;
+import com.colegio.gestionescolar.modules.auth.domain.port.repository.UserRepositoryPort;
+import com.colegio.gestionescolar.modules.auth.domain.port.usecase.AuthUseCase;
 import com.colegio.gestionescolar.shared.exception.general.BusinessException;
 import com.colegio.gestionescolar.shared.exception.general.ResourceNotFoundException;
 import com.colegio.gestionescolar.shared.security.port.*;

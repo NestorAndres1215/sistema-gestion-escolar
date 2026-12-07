@@ -1,6 +1,6 @@
-package com.colegio.gestionescolar.modules.domain.port.repository;
+package com.colegio.gestionescolar.modules.auth.domain.port.repository;
 
-import com.colegio.gestionescolar.modules.domain.model.Role;
+import com.colegio.gestionescolar.modules.auth.domain.model.Role;
 
 import java.util.List;
 import java.util.Optional;

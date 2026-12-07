@@ -1,9 +1,9 @@
 
 package com.colegio.gestionescolar.shared.security.jwt;
 
-import com.colegio.gestionescolar.modules.domain.port.repository.SessionRepositoryPort;
-import com.colegio.gestionescolar.modules.domain.enums.StateEnum;
-import com.colegio.gestionescolar.modules.domain.model.Session;
+import com.colegio.gestionescolar.modules.auth.domain.port.repository.SessionRepositoryPort;
+import com.colegio.gestionescolar.modules.auth.domain.enums.StateEnum;
+import com.colegio.gestionescolar.modules.auth.domain.model.Session;
 import com.colegio.gestionescolar.shared.security.port.CookiePort;
 import com.colegio.gestionescolar.shared.security.port.TokenAuthenticationPort;
 import com.colegio.gestionescolar.shared.security.service.AccessTokenService;
@@ -33,6 +33,16 @@ public class JwtFilter extends OncePerRequestFilter {
     private final JwtAdapter jwtAdapter;
     private final SessionRepositoryPort sessionRepository;
     private final AccessTokenService accessTokenService;
+
+    @Override
+    protected boolean shouldNotFilter(
+            @NonNull HttpServletRequest request) {
+
+        String path = request.getServletPath();
+
+        return path.equals("/auth/login")
+                || path.equals("/auth/refresh");
+    }
 
     @Override
     protected void doFilterInternal(

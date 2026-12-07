@@ -1,7 +1,7 @@
-package com.colegio.gestionescolar.modules.infrastructure.controller;
+package com.colegio.gestionescolar.modules.auth.infrastructure.controller;
 
-import com.colegio.gestionescolar.modules.application.dto.response.SessionResponse;
-import com.colegio.gestionescolar.modules.domain.port.usecase.SessionUseCase;
+import com.colegio.gestionescolar.modules.auth.application.dto.response.SessionResponse;
+import com.colegio.gestionescolar.modules.auth.domain.port.usecase.SessionUseCase;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;

@@ -1,8 +1,8 @@
-package com.colegio.gestionescolar.modules.infrastructure.persistence.mapper;
+package com.colegio.gestionescolar.modules.auth.infrastructure.persistence.mapper;
 
 
-import com.colegio.gestionescolar.modules.domain.model.UserStatus;
-import com.colegio.gestionescolar.modules.infrastructure.persistence.entity.UserStatusEntity;
+import com.colegio.gestionescolar.modules.auth.domain.model.UserStatus;
+import com.colegio.gestionescolar.modules.auth.infrastructure.persistence.entity.UserStatusEntity;
 import org.springframework.stereotype.Component;
 
 @Component

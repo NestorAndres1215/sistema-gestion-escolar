@@ -1,7 +1,7 @@
-package com.colegio.gestionescolar.modules.domain.port.repository;
+package com.colegio.gestionescolar.modules.auth.domain.port.repository;
 
-import com.colegio.gestionescolar.modules.domain.enums.StateEnum;
-import com.colegio.gestionescolar.modules.domain.model.Session;
+import com.colegio.gestionescolar.modules.auth.domain.enums.StateEnum;
+import com.colegio.gestionescolar.modules.auth.domain.model.Session;
 import java.util.List;
 import java.util.Optional;
 

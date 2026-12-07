@@ -1,6 +1,6 @@
-package com.colegio.gestionescolar.modules.domain.model;
+package com.colegio.gestionescolar.modules.auth.domain.model;
 
-import com.colegio.gestionescolar.modules.domain.enums.StateEnum;
+import com.colegio.gestionescolar.modules.auth.domain.enums.StateEnum;
 import lombok.*;
 
 import java.time.LocalDateTime;

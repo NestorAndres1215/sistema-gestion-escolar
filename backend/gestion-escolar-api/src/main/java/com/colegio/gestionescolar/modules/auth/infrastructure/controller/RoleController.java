@@ -1,8 +1,8 @@
-package com.colegio.gestionescolar.modules.infrastructure.controller;
+package com.colegio.gestionescolar.modules.auth.infrastructure.controller;
 
-import com.colegio.gestionescolar.modules.application.dto.request.RoleRequest;
-import com.colegio.gestionescolar.modules.application.dto.response.RoleResponse;
-import com.colegio.gestionescolar.modules.domain.port.usecase.RoleUseCase;
+import com.colegio.gestionescolar.modules.auth.application.dto.request.RoleRequest;
+import com.colegio.gestionescolar.modules.auth.application.dto.response.RoleResponse;
+import com.colegio.gestionescolar.modules.auth.domain.port.usecase.RoleUseCase;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

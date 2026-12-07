@@ -1,9 +1,9 @@
-package com.colegio.gestionescolar.modules.application.validator;
+package com.colegio.gestionescolar.modules.auth.application.validator;
 
 
-import com.colegio.gestionescolar.modules.application.dto.request.PasswordRequest;
-import com.colegio.gestionescolar.modules.application.dto.request.UpdatePasswordRequest;
-import com.colegio.gestionescolar.modules.domain.model.User;
+import com.colegio.gestionescolar.modules.auth.application.dto.request.PasswordRequest;
+import com.colegio.gestionescolar.modules.auth.application.dto.request.UpdatePasswordRequest;
+import com.colegio.gestionescolar.modules.auth.domain.model.User;
 import com.colegio.gestionescolar.shared.exception.general.BusinessException;
 import lombok.RequiredArgsConstructor;
 

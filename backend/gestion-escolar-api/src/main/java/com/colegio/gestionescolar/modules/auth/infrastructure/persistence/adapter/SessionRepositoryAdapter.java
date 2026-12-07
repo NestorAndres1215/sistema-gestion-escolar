@@ -1,11 +1,11 @@
-package com.colegio.gestionescolar.modules.infrastructure.persistence.adapter;
+package com.colegio.gestionescolar.modules.auth.infrastructure.persistence.adapter;
 
-import com.colegio.gestionescolar.modules.domain.enums.StateEnum;
-import com.colegio.gestionescolar.modules.domain.model.Session;
-import com.colegio.gestionescolar.modules.domain.port.repository.SessionRepositoryPort;
-import com.colegio.gestionescolar.modules.infrastructure.persistence.entity.SessionEntity;
-import com.colegio.gestionescolar.modules.infrastructure.persistence.mapper.SessionPersistenceMapper;
-import com.colegio.gestionescolar.modules.infrastructure.persistence.repository.JpaSessionRepository;
+import com.colegio.gestionescolar.modules.auth.domain.enums.StateEnum;
+import com.colegio.gestionescolar.modules.auth.domain.model.Session;
+import com.colegio.gestionescolar.modules.auth.domain.port.repository.SessionRepositoryPort;
+import com.colegio.gestionescolar.modules.auth.infrastructure.persistence.entity.SessionEntity;
+import com.colegio.gestionescolar.modules.auth.infrastructure.persistence.mapper.SessionPersistenceMapper;
+import com.colegio.gestionescolar.modules.auth.infrastructure.persistence.repository.JpaSessionRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 

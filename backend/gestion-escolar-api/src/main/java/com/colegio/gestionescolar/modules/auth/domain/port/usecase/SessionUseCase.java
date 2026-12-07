@@ -1,6 +1,6 @@
-package com.colegio.gestionescolar.modules.domain.port.usecase;
+package com.colegio.gestionescolar.modules.auth.domain.port.usecase;
 
-import com.colegio.gestionescolar.modules.application.dto.response.SessionResponse;
+import com.colegio.gestionescolar.modules.auth.application.dto.response.SessionResponse;
 
 import java.util.List;
 

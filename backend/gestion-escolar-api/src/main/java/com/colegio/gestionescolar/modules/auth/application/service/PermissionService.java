@@ -1,11 +1,11 @@
-package com.colegio.gestionescolar.modules.application.service;
+package com.colegio.gestionescolar.modules.auth.application.service;
 
-import com.colegio.gestionescolar.modules.application.dto.request.PermissionRequest;
-import com.colegio.gestionescolar.modules.application.dto.response.PermissionResponse;
-import com.colegio.gestionescolar.modules.application.mapper.PermissionMapper;
-import com.colegio.gestionescolar.modules.domain.model.Permission;
-import com.colegio.gestionescolar.modules.domain.port.repository.PermissionRepositoryPort;
-import com.colegio.gestionescolar.modules.domain.port.usecase.PermissionUseCase;
+import com.colegio.gestionescolar.modules.auth.application.dto.request.PermissionRequest;
+import com.colegio.gestionescolar.modules.auth.application.dto.response.PermissionResponse;
+import com.colegio.gestionescolar.modules.auth.application.mapper.PermissionMapper;
+import com.colegio.gestionescolar.modules.auth.domain.model.Permission;
+import com.colegio.gestionescolar.modules.auth.domain.port.repository.PermissionRepositoryPort;
+import com.colegio.gestionescolar.modules.auth.domain.port.usecase.PermissionUseCase;
 import com.colegio.gestionescolar.shared.exception.general.ResourceAlreadyExistsException;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;

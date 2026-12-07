@@ -1,7 +1,7 @@
-package com.colegio.gestionescolar.modules.infrastructure.persistence.mapper;
+package com.colegio.gestionescolar.modules.auth.infrastructure.persistence.mapper;
 
-import com.colegio.gestionescolar.modules.domain.model.Session;
-import com.colegio.gestionescolar.modules.infrastructure.persistence.entity.SessionEntity;
+import com.colegio.gestionescolar.modules.auth.domain.model.Session;
+import com.colegio.gestionescolar.modules.auth.infrastructure.persistence.entity.SessionEntity;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 

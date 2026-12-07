@@ -1,7 +1,7 @@
-package com.colegio.gestionescolar.modules.infrastructure.persistence.mapper;
+package com.colegio.gestionescolar.modules.auth.infrastructure.persistence.mapper;
 
-import com.colegio.gestionescolar.modules.domain.model.Permission;
-import com.colegio.gestionescolar.modules.infrastructure.persistence.entity.PermissionEntity;
+import com.colegio.gestionescolar.modules.auth.domain.model.Permission;
+import com.colegio.gestionescolar.modules.auth.infrastructure.persistence.entity.PermissionEntity;
 import org.springframework.stereotype.Component;
 
 @Component

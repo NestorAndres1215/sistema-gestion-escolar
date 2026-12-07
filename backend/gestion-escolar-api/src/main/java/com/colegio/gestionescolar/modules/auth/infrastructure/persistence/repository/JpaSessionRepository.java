@@ -1,8 +1,8 @@
 
-package com.colegio.gestionescolar.modules.infrastructure.persistence.repository;
+package com.colegio.gestionescolar.modules.auth.infrastructure.persistence.repository;
 
-import com.colegio.gestionescolar.modules.domain.enums.StateEnum;
-import com.colegio.gestionescolar.modules.infrastructure.persistence.entity.SessionEntity;
+import com.colegio.gestionescolar.modules.auth.domain.enums.StateEnum;
+import com.colegio.gestionescolar.modules.auth.infrastructure.persistence.entity.SessionEntity;
 import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 

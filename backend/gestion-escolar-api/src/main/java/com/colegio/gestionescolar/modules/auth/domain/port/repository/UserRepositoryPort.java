@@ -1,8 +1,6 @@
-package com.colegio.gestionescolar.modules.domain.port.repository;
+package com.colegio.gestionescolar.modules.auth.domain.port.repository;
 
-import com.colegio.gestionescolar.modules.domain.model.User;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
+import com.colegio.gestionescolar.modules.auth.domain.model.User;
 
 import java.util.List;
 import java.util.Optional;

@@ -1,6 +1,6 @@
-package com.colegio.gestionescolar.modules.infrastructure.persistence.entity;
+package com.colegio.gestionescolar.modules.auth.infrastructure.persistence.entity;
 
-import com.colegio.gestionescolar.modules.domain.enums.StateEnum;
+import com.colegio.gestionescolar.modules.auth.domain.enums.StateEnum;
 import jakarta.persistence.*;
 import lombok.*;
 

@@ -1,7 +1,7 @@
-package com.colegio.gestionescolar.modules.domain.port.usecase;
+package com.colegio.gestionescolar.modules.auth.domain.port.usecase;
 
-import com.colegio.gestionescolar.modules.application.dto.request.RoleRequest;
-import com.colegio.gestionescolar.modules.application.dto.response.RoleResponse;
+import com.colegio.gestionescolar.modules.auth.application.dto.request.RoleRequest;
+import com.colegio.gestionescolar.modules.auth.application.dto.response.RoleResponse;
 
 import java.util.List;
 import java.util.Set;

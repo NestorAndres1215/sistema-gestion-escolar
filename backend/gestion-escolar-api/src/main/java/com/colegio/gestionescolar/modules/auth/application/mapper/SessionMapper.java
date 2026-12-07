@@ -1,10 +1,10 @@
 
-package com.colegio.gestionescolar.modules.application.mapper;
+package com.colegio.gestionescolar.modules.auth.application.mapper;
 
-import com.colegio.gestionescolar.modules.application.dto.response.SessionResponse;
-import com.colegio.gestionescolar.modules.domain.enums.StateEnum;
-import com.colegio.gestionescolar.modules.domain.model.Session;
-import com.colegio.gestionescolar.modules.domain.model.User;
+import com.colegio.gestionescolar.modules.auth.application.dto.response.SessionResponse;
+import com.colegio.gestionescolar.modules.auth.domain.enums.StateEnum;
+import com.colegio.gestionescolar.modules.auth.domain.model.Session;
+import com.colegio.gestionescolar.modules.auth.domain.model.User;
 import org.springframework.stereotype.Component;
 
 import java.time.LocalDateTime;

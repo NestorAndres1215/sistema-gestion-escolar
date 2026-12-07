@@ -1,7 +1,7 @@
-package com.colegio.gestionescolar.modules.domain.port.repository;
+package com.colegio.gestionescolar.modules.auth.domain.port.repository;
 
 
-import com.colegio.gestionescolar.modules.domain.model.Permission;
+import com.colegio.gestionescolar.modules.auth.domain.model.Permission;
 
 import java.util.List;
 import java.util.Optional;

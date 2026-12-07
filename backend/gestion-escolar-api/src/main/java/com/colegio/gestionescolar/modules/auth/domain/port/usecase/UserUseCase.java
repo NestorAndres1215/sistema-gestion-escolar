@@ -1,7 +1,7 @@
-package com.colegio.gestionescolar.modules.domain.port.usecase;
+package com.colegio.gestionescolar.modules.auth.domain.port.usecase;
 
-import com.colegio.gestionescolar.modules.application.dto.request.PasswordRequest;
-import com.colegio.gestionescolar.modules.application.dto.response.UserResponse;
+import com.colegio.gestionescolar.modules.auth.application.dto.request.PasswordRequest;
+import com.colegio.gestionescolar.modules.auth.application.dto.response.UserResponse;
 
 public interface UserUseCase {
 

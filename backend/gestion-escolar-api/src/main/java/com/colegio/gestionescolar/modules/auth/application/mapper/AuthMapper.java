@@ -1,9 +1,9 @@
-package com.colegio.gestionescolar.modules.application.mapper;
+package com.colegio.gestionescolar.modules.auth.application.mapper;
 
-import com.colegio.gestionescolar.modules.application.dto.response.AuthResponse;
-import com.colegio.gestionescolar.modules.application.dto.response.TokenResponse;
-import com.colegio.gestionescolar.modules.domain.model.Permission;
-import com.colegio.gestionescolar.modules.domain.model.User;
+import com.colegio.gestionescolar.modules.auth.application.dto.response.AuthResponse;
+import com.colegio.gestionescolar.modules.auth.application.dto.response.TokenResponse;
+import com.colegio.gestionescolar.modules.auth.domain.model.Permission;
+import com.colegio.gestionescolar.modules.auth.domain.model.User;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 

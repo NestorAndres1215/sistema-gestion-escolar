@@ -1,4 +1,5 @@
 package com.colegio.gestionescolar.shared.security.port;
+
 import jakarta.servlet.http.Cookie;
 
 public interface CookiePort {
@@ -8,5 +9,9 @@ public interface CookiePort {
     void saveJwt(String token);
 
     void deleteJwt();
+
+    void saveRefreshToken(String token);
+
+    void deleteRefreshToken();
 
 }

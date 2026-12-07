@@ -1,11 +1,11 @@
 
-package com.colegio.gestionescolar.modules.infrastructure.controller;
+package com.colegio.gestionescolar.modules.auth.infrastructure.controller;
 
-import com.colegio.gestionescolar.modules.application.dto.request.LoginRequest;
-import com.colegio.gestionescolar.modules.application.dto.response.AuthResponse;
-import com.colegio.gestionescolar.modules.application.dto.response.TokenResponse;
-import com.colegio.gestionescolar.modules.application.dto.response.UserResponse;
-import com.colegio.gestionescolar.modules.domain.port.usecase.AuthUseCase;
+import com.colegio.gestionescolar.modules.auth.application.dto.request.LoginRequest;
+import com.colegio.gestionescolar.modules.auth.application.dto.response.AuthResponse;
+import com.colegio.gestionescolar.modules.auth.application.dto.response.TokenResponse;
+import com.colegio.gestionescolar.modules.auth.application.dto.response.UserResponse;
+import com.colegio.gestionescolar.modules.auth.domain.port.usecase.AuthUseCase;
 import com.colegio.gestionescolar.shared.security.port.CookiePort;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;

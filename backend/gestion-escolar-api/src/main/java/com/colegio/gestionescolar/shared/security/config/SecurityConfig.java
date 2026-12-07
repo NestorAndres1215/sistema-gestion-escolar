@@ -43,7 +43,7 @@ public class SecurityConfig {
                         // Endpoints públicos
                         .requestMatchers(
                                 "/auth/login",
-                                "/auth/refresh",
+                                "/auth/refresh", "/auth/profile",
                                 "/users",
                                 "/companies/**",
                                 "/verification-code/**",

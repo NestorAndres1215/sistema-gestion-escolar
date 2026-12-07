@@ -1,4 +1,4 @@
-package com.colegio.gestionescolar.modules.application.dto.response;
+package com.colegio.gestionescolar.modules.auth.application.dto.response;
 
 import java.util.Set;
 

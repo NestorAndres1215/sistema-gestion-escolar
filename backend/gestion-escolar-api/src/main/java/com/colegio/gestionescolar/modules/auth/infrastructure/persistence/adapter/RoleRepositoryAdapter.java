@@ -1,10 +1,10 @@
-package com.colegio.gestionescolar.modules.infrastructure.persistence.adapter;
+package com.colegio.gestionescolar.modules.auth.infrastructure.persistence.adapter;
 
-import com.colegio.gestionescolar.modules.domain.model.Role;
-import com.colegio.gestionescolar.modules.domain.port.repository.RoleRepositoryPort;
-import com.colegio.gestionescolar.modules.infrastructure.persistence.entity.RoleEntity;
-import com.colegio.gestionescolar.modules.infrastructure.persistence.mapper.RolePersistenceMapper;
-import com.colegio.gestionescolar.modules.infrastructure.persistence.repository.JpaRoleRepository;
+import com.colegio.gestionescolar.modules.auth.domain.model.Role;
+import com.colegio.gestionescolar.modules.auth.domain.port.repository.RoleRepositoryPort;
+import com.colegio.gestionescolar.modules.auth.infrastructure.persistence.entity.RoleEntity;
+import com.colegio.gestionescolar.modules.auth.infrastructure.persistence.mapper.RolePersistenceMapper;
+import com.colegio.gestionescolar.modules.auth.infrastructure.persistence.repository.JpaRoleRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 

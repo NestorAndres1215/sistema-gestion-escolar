@@ -1,9 +1,9 @@
-package com.colegio.gestionescolar.modules.application.mapper;
+package com.colegio.gestionescolar.modules.auth.application.mapper;
 
-import com.colegio.gestionescolar.modules.application.dto.request.RoleRequest;
-import com.colegio.gestionescolar.modules.application.dto.response.RoleResponse;
-import com.colegio.gestionescolar.modules.domain.model.Permission;
-import com.colegio.gestionescolar.modules.domain.model.Role;
+import com.colegio.gestionescolar.modules.auth.application.dto.request.RoleRequest;
+import com.colegio.gestionescolar.modules.auth.application.dto.response.RoleResponse;
+import com.colegio.gestionescolar.modules.auth.domain.model.Permission;
+import com.colegio.gestionescolar.modules.auth.domain.model.Role;
 import org.springframework.stereotype.Component;
 
 import java.util.stream.Collectors;

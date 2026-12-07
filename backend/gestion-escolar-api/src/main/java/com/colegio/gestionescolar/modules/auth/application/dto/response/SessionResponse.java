@@ -1,7 +1,7 @@
-package com.colegio.gestionescolar.modules.application.dto.response;
+package com.colegio.gestionescolar.modules.auth.application.dto.response;
 
 
-import com.colegio.gestionescolar.modules.domain.enums.StateEnum;
+import com.colegio.gestionescolar.modules.auth.domain.enums.StateEnum;
 
 import java.time.LocalDateTime;
 

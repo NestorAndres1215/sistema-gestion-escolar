@@ -1,7 +1,7 @@
 
-package com.colegio.gestionescolar.modules.infrastructure.persistence.repository;
+package com.colegio.gestionescolar.modules.auth.infrastructure.persistence.repository;
 
-import com.colegio.gestionescolar.modules.infrastructure.persistence.entity.UserEntity;
+import com.colegio.gestionescolar.modules.auth.infrastructure.persistence.entity.UserEntity;
 import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
