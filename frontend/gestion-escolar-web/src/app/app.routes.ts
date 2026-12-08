@@ -19,9 +19,18 @@ export const routes: Routes = [
   },
 
   {
-    path: 'admin',
-    canActivate: [roleGuard],
-    data: { roles: [ROLES.ROLE_ADMIN] },
-    loadChildren: () => import('./features/admin/admin.routes').then((m) => m.ADMIN_ROUTES),
+    path: '',
+    loadComponent: () =>
+      import('./core/layout/layout').then((m) => m.Layout),
+
+    children: [
+      {
+        path: 'admin',
+        canActivate: [roleGuard],
+        data: { roles: [ROLES.ROLE_ADMIN] },
+        loadChildren: () => import('./features/admin/admin.routes').then((m) => m.ADMIN_ROUTES),
+      },
+     
+    ],
   },
 ];

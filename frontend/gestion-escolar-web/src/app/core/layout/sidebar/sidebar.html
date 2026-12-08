@@ -1,0 +1,64 @@
+<mat-nav-list class="csa-nav-list">
+  @for (menu of mainMenus(); track menu.id) {
+    <ng-container
+      [ngTemplateOutlet]="menuTemplate"
+      [ngTemplateOutletContext]="{ $implicit: menu, level: 0 }"
+    >
+    </ng-container>
+  }
+</mat-nav-list>
+
+<ng-template #menuTemplate let-menu let-level="level">
+  <mat-list-item
+    (click)="handleClick(menu)"
+    [class.has-children]="hasChildren(menu)"
+    [class.is-open]="menu.mostrarSubMenu"
+    [class.nav-item--sub]="level === 1"
+    [class.nav-item--sub2]="level === 2"
+    [class.nav-item--sub3]="level === 3"
+    [class.nav-item--sub4]="level >= 4"
+    class="nav-item"
+  >
+    <div class="nav-item-inner">
+      @if (level > 0) {
+        <span
+          class="nav-sub-dot"
+          [class.nav-sub-dot--sm]="level === 2"
+          [class.nav-sub-dot--xs]="level >= 3"
+        ></span>
+      }
+
+      @if (menu.icon) {
+        <mat-icon class="nav-icon">{{ menu.icon }}</mat-icon>
+      }
+
+      <span class="nav-label">{{ menu.name }}</span>
+
+      @if (hasChildren(menu)) {
+        <i
+          class="fas nav-arrow"
+          [class.fa-chevron-down]="!menu.mostrarSubMenu"
+          [class.fa-chevron-up]="menu.mostrarSubMenu"
+        ></i>
+      }
+    </div>
+  </mat-list-item>
+
+  @if (menu.mostrarSubMenu && hasChildren(menu)) {
+    @for (child of menu.children; track child.id) {
+      <ng-container
+        [ngTemplateOutlet]="menuTemplate"
+        [ngTemplateOutletContext]="{
+          $implicit: child,
+          level: level + 1,
+        }"
+      >
+      </ng-container>
+    }
+  }
+</ng-template>
+
+<div class="sidenav-footer">
+  <mat-icon>shield</mat-icon>
+  <span>{{ footerText() }}</span>
+</div>

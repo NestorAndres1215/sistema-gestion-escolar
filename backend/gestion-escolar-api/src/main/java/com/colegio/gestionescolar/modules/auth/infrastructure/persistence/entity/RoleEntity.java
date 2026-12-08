@@ -1,9 +1,11 @@
 package com.colegio.gestionescolar.modules.auth.infrastructure.persistence.entity;
 
+import com.colegio.gestionescolar.modules.menu.infrastructure.persistence.entity.MenuEntity;
 import jakarta.persistence.*;
 import lombok.*;
 
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 @Entity
@@ -44,4 +46,19 @@ public class RoleEntity {
     )
     @Builder.Default
     private Set<PermissionEntity> permissions = new HashSet<>();
+
+
+    @ManyToMany
+    @JoinTable(
+            name = "role_menu",
+            joinColumns = @JoinColumn(name = "role_id"),
+            inverseJoinColumns = @JoinColumn(name = "menu_id"),
+            uniqueConstraints = @UniqueConstraint(
+                    columnNames = {"role_id", "menu_id"}
+            )
+    )
+    @Builder.Default
+    private Set<MenuEntity> menus = new HashSet<>();
+
+// private List<MenuEntity> menus;
 }

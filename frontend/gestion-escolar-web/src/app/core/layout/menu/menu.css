@@ -1,0 +1,217 @@
+.csa-menu {
+  border-radius: 10px !important;
+  box-shadow: 0 8px 32px var(--color-shadow) !important;
+  border-top: 3px solid var(--color-secundario) !important;
+  overflow: hidden !important;
+  min-width: 280px !important;
+}
+
+.csa-menu--messages {
+  min-width: 320px !important;
+}
+.menu-header-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 14px 18px 12px;
+  background: var(--color-principal);
+  color: var(--color-secundario);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  pointer-events: none;
+}
+
+.menu-header-banner i {
+  font-size: 15px;
+  color: var(--color-secundario);
+}
+
+.mat-mdc-menu-item span {
+  margin-left: 12px;
+  font-size: 14px;
+}
+
+.mat-mdc-menu-item:hover {
+  background: var(--color-hover) !important;
+}
+
+.menu-item-counter {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  width: 100% !important;
+}
+
+.menu-item-counter > span:first-of-type {
+  flex: 1;
+  text-align: left;
+}
+
+.menu-badge {
+  background: var(--color-danger);
+  color: var(--color-secundario);
+  border-radius: 12px;
+  min-width: 24px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 0 7px;
+  flex-shrink: 0;
+  box-shadow: 0 2px 6px rgba(192, 57, 43, 0.35);
+}
+
+.menu-badge--navy {
+  background: var(--color-danger);
+  box-shadow: 0 2px 6px var(--color-shadow);
+}
+
+.menu-item--all {
+  background: rgba(26, 44, 91, 0.03) !important;
+  font-weight: 600 !important;
+  border-top: 1px solid var(--color-border);
+}
+
+.menu-item--danger i {
+  opacity: 1 !important;
+}
+
+.menu-item-notif {
+  position: relative;
+}
+
+.notif-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-right: 4px;
+}
+
+.notif-dot--red {
+  background: var(--color-danger);
+}
+
+.menu-profile-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 18px 16px;
+  background: var(--color-principal);
+  pointer-events: none;
+}
+
+.menu-profile-avatar {
+  width: 46px;
+  height: 46px;
+  background: var(--color-secundario);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  color: var(--color-principal);
+  flex-shrink: 0;
+}
+
+.menu-profile-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-secundario);
+}
+
+.menu-profile-role {
+  font-size: 11px;
+  color: var(--color-tercero);
+  margin-top: 2px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.csa-menu--mobile {
+  min-width: 92vw !important;
+  max-width: 96vw !important;
+  max-height: 85vh !important;
+  overflow-y: auto !important;
+  border-radius: 12px !important;
+}
+
+.mobile-menu-profile {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  background: var(--color-principal);
+  pointer-events: none;
+}
+.mobile-menu-avatar {
+  width: 44px;
+  height: 44px;
+  background: var(--color-secundario);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  color: var(--color-principal);
+  flex-shrink: 0;
+}
+
+.mobile-menu-username {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-secundario);
+}
+
+.mobile-menu-role {
+  font-size: 11px;
+  color: var(--color-tercero);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-top: 2px;
+}
+
+.mobile-menu-section-label {
+  padding: 10px 18px 6px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-principal);
+  background: rgba(26, 44, 91, 0.03);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.mobile-menu-section-label i {
+  font-size: 12px;
+  color: var(--color-principal);
+  opacity: 0.7;
+}
+
+::ng-deep .mat-mdc-menu-panel {
+  background-color: var(--color-pagina-principal) !important;
+  color: var(--color-texto-primario) !important;
+}
+
+::ng-deep .mat-mdc-menu-item {
+  color: var(--color-texto-primario) !important;
+}
+
+::ng-deep .mat-mdc-menu-item .mat-icon {
+  color: var(--color-texto-primario) !important;
+}
+
+::ng-deep .mat-mdc-menu-item:hover {
+  background-color: var(--color-secundario) !important;
+}
+
+::ng-deep .mat-mdc-menu-item .mdc-list-item__primary-text {
+  color: var(--color-texto-secundario) !important;
+}

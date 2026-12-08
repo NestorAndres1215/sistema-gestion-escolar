@@ -1,6 +1,8 @@
 
 package com.colegio.gestionescolar.shared.config;
 
+import io.minio.BucketExistsArgs;
+import io.minio.MinioClient;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.context.event.ApplicationReadyEvent;
@@ -19,6 +21,7 @@ public class ApplicationStartupListener {
     private final RedisConnectionFactory redisConnectionFactory;
     private final JdbcTemplate jdbcTemplate;
     private final Environment environment;
+    private final MinioClient minioClient;
 
     @EventListener(ApplicationReadyEvent.class)
     public void onApplicationReady(ApplicationReadyEvent event) {
@@ -33,6 +36,7 @@ public class ApplicationStartupListener {
 
         checkRedis();
         checkMySQL();
+        checkMinio();
 
         log.info("================================================");
     }
@@ -65,6 +69,30 @@ public class ApplicationStartupListener {
 
         } catch (Exception exception) {
             log.warn(" MySQL: SERVIDOR APAGADO O NO DISPONIBLE - {}",
+                    exception.getMessage());
+        }
+    }
+
+    private void checkMinio() {
+
+        try {
+            String bucketName = environment.getRequiredProperty("minio.bucket-name");
+
+            boolean exists = minioClient.bucketExists(
+                    BucketExistsArgs.builder()
+                            .bucket(bucketName)
+                            .build()
+            );
+
+            if (exists) {
+                log.info(" MinIO: CONECTADO correctamente");
+            } else {
+                log.warn(" MinIO: CONECTADO, PERO EL BUCKET '{}' NO EXISTE",
+                        bucketName);
+            }
+
+        } catch (Exception exception) {
+            log.warn(" MinIO: SERVIDOR APAGADO O NO DISPONIBLE - {}",
                     exception.getMessage());
         }
     }
