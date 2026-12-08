@@ -1,283 +1,102 @@
 # Sistema de Gestión Escolar
 
-## Tecnologías utilizadas
+Plataforma web para la administración integral de una institución educativa, orientada a centralizar la gestión de usuarios, roles, permisos, sesiones y recursos académicos mediante una arquitectura modular y segura.
 
-| Componente | Tecnología |
-|---|---|
-| Backend | Spring Boot |
-| Frontend | Angular |
-| Base de datos | MySQL |
-| Caché y almacenamiento en memoria | Redis |
-| Almacenamiento de archivos | MinIO (S3 Compatible) |
-| Seguridad y autenticación | Spring Security |
-| Autenticación basada en tokens | JWT (JSON Web Token) |
-| Cifrado de contraseñas | BCrypt |
-| Gestión de sesiones | MySQL |
-| Documentación de API | Swagger / OpenAPI |
-| Contenedores | Docker |
-| Orquestación de servicios | Docker Compose |
+## Stack tecnológico
 
-## Configuración de infraestructura con Docker
+| Área                      | Tecnología           |
+| ------------------------- | -------------------- |
+| Backend                   | Java · Spring Boot   |
+| Frontend                  | Angular · TypeScript |
+| Base de datos             | MySQL                |
+| Caché                     | Redis                |
+| Almacenamiento de objetos | MinIO                |
+| Seguridad                 | Spring Security      |
+| Autenticación             | JWT                  |
+| Cifrado de contraseñas    | BCrypt               |
+| API Documentation         | Swagger / OpenAPI    |
+| Contenedores              | Docker               |
+| Orquestación              | Docker Compose       |
 
-Redis y MinIO se ejecutan mediante Docker Compose, utilizando un único archivo de configuración para administrar ambos servicios de infraestructura.
+## Arquitectura
 
-### Estructura de archivos
+El sistema se organiza bajo una arquitectura hexagonal, promoviendo la separación de responsabilidades, el desacoplamiento de componentes y la mantenibilidad del código.
+
+```text
+┌─────────────────────────────┐
+│          Frontend          │
+│       Angular / TS         │
+└──────────────┬──────────────┘
+               │ HTTP / REST
+┌──────────────▼──────────────┐
+│          Backend           │
+│         Spring Boot        │
+│                            │
+│  ┌──────────────────────┐  │
+│  │   Domain             │  │
+│  │   Application        │  │
+│  │   Infrastructure     │  │
+│  └──────────────────────┘  │
+└───────┬────────┬───────────┘
+        │        │
+   ┌────▼───┐ ┌──▼─────┐ ┌────────┐
+   │ MySQL  │ │ Redis  │ │ MinIO  │
+   └────────┘ └────────┘ └────────┘
+```
+
+## Estructura del proyecto
 
 ```text
 sistema-gestion-escolar/
+│
+├── backend/
+│   └── gestion-escolar-api/
+│
+├── frontend/
+│   └── gestion-escolar-web/
+│
 ├── infraestructura/
 │   ├── docker-compose.yml
 │   ├── .env
 │   └── redis/
 │       └── redis.conf
-├── backend/
-├── frontend/
-└── documentacion/
+│
+├── documentacion/
+│
+├── .gitignore
+└── README.md
 ```
 
-### Configuración de Redis
+## Infraestructura
 
-Redis se utiliza como sistema de caché y almacenamiento en memoria para gestionar información temporal, tokens y procesos relacionados con la autenticación.
+Redis y MinIO se gestionan mediante Docker Compose, centralizando la configuración y administración de los servicios.
 
-#### Características
+| Servicio | Tecnología            | Puerto      | Persistencia |
+| -------- | --------------------- | ----------- | ------------ |
+| Redis    | Redis 7 Alpine        | 6379        | `redis_data` |
+| MinIO    | S3 Compatible Storage | 9000 / 9001 | `minio_data` |
 
-- Imagen: `redis:7-alpine`.
-- Contenedor: `redis`.
-- Puerto: `6379`.
-- Puerto local: `127.0.0.1:6379`.
+### Redis
+
+Utilizado como sistema de caché y almacenamiento en memoria para operaciones temporales y gestión de tokens.
+
 - Autenticación mediante contraseña.
-- Persistencia AOF habilitada.
-- Directorio de almacenamiento: `/data`.
-- Memoria máxima: `256 MB`.
-- Política de expulsión: `allkeys-lru`.
-- Volumen persistente: `redis_data`.
-- Reinicio automático: `unless-stopped`.
-- Healthcheck para verificar el funcionamiento del servicio.
+- Persistencia AOF.
+- Política de memoria `allkeys-lru`.
+- Volumen persistente.
+- Healthcheck.
 
-#### Configuración de Redis
+### MinIO
 
-Archivo: `infraestructura/redis/redis.conf`
+Almacenamiento de objetos compatible con S3, destinado a la gestión de documentos y archivos del sistema.
 
-La configuración contempla autenticación mediante contraseña, persistencia AOF, límite de memoria y política de expulsión de claves.
+- API de almacenamiento: `9000`.
+- Consola de administración: `9001`.
+- Bucket para archivos del sistema.
+- Persistencia mediante volumen Docker.
+- Integración con Spring Boot mediante MinIO Java SDK.
 
-#### Variables de entorno
-
-Archivo: `infraestructura/.env`
-
-```env
-REDIS_PASSWORD=tu_password_redis
-```
-
-### Configuración de MinIO
-
-MinIO se utiliza como sistema de almacenamiento de objetos compatible con S3, permitiendo almacenar documentos, imágenes y archivos asociados a las entidades del Sistema de Gestión Escolar.
-
-#### Características
-
-- Imagen: `docker.io/pgsty/silo:RELEASE.2026-11-12T00-00-00Z`.
-- Contenedor: `minio`.
-- API de almacenamiento S3: puerto `9000`.
-- Consola web: puerto `9001`.
-- Volumen persistente: `minio_data`.
-- Reinicio automático: `unless-stopped`.
-- Autenticación mediante credenciales de acceso.
-- Bucket destinado al almacenamiento de archivos del sistema.
-
-#### Variables de entorno
-
-Archivo: `infraestructura/.env`
-
-```env
-MINIO_ACCESS_KEY=storage_admin
-MINIO_SECRET_KEY=storage_password_123
-```
-
-Las credenciales se gestionan mediante variables de entorno para evitar su exposición directa en los archivos de configuración.
-
-#### Acceso al servicio
-
-| Componente | Dirección |
-|---|---|
-| API S3 | `http://localhost:9000` |
-| Consola web | `http://localhost:9001` |
-
-### Docker Compose
-
-Archivo: `infraestructura/docker-compose.yml`
-
-Docker Compose permite administrar Redis y MinIO desde un único archivo de configuración.
-
-Los servicios cuentan con volúmenes persistentes independientes para conservar sus respectivos datos.
-
-| Servicio | Imagen | Contenedor | Volumen |
-|---|---|---|---|
-| Redis | `redis:7-alpine` | `redis` | `redis_data` |
-| MinIO | `pgsty/silo` | `minio` | `minio_data` |
-
-### Comandos Docker
-
-**Levantar Redis y MinIO**
-
-```bash
-docker compose -f infraestructura/docker-compose.yml up -d
-```
-
-**Verificar el estado de los servicios**
-
-```bash
-docker compose -f infraestructura/docker-compose.yml ps
-```
-
-**Consultar logs de Redis**
-
-```bash
-docker compose -f infraestructura/docker-compose.yml logs redis
-```
-
-**Consultar logs de MinIO**
-
-```bash
-docker compose -f infraestructura/docker-compose.yml logs minio
-```
-
-**Comprobar conexión de Redis**
-
-```bash
-docker exec redis redis-cli -a 'TU_CONTRASEÑA' ping
-```
-
-Respuesta esperada:
-
-```text
-PONG
-```
-
-**Detener Redis**
-
-```bash
-docker compose -f infraestructura/docker-compose.yml stop redis
-```
-
-**Detener MinIO**
-
-```bash
-docker compose -f infraestructura/docker-compose.yml stop minio
-```
-
-**Reiniciar Redis**
-
-```bash
-docker compose -f infraestructura/docker-compose.yml restart redis
-```
-
-**Reiniciar MinIO**
-
-```bash
-docker compose -f infraestructura/docker-compose.yml restart minio
-```
-
-**Detener los servicios**
-
-```bash
-docker compose -f infraestructura/docker-compose.yml down
-```
-
-Este comando elimina los contenedores y la red de Compose, pero conserva los volúmenes persistentes.
-
-## Configuración de almacenamiento de archivos con MinIO
-
-### Integración con Spring Boot
-
-La integración con el backend se realiza mediante el SDK de MinIO para Java.
-
-Dependencia Maven:
-
-```xml
-<dependency>
-    <groupId>io.minio</groupId>
-    <artifactId>minio</artifactId>
-    <version>8.6.0</version>
-</dependency>
-```
-
-#### Configuración del cliente
-
-La clase `MinioConfig` permite configurar el cliente de almacenamiento utilizando las siguientes propiedades:
-
-| Propiedad | Descripción |
-|---|---|
-| `minio.endpoint` | Endpoint del servicio MinIO. |
-| `minio.access-key` | Credencial de acceso. |
-| `minio.secret-key` | Credencial secreta. |
-| `minio.bucket-name` | Nombre del bucket de almacenamiento. |
-
-#### Funcionalidades de almacenamiento
-
-| Operación | Descripción |
-|---|---|
-| Subida de archivos | Almacena documentos e imágenes en MinIO. |
-| Descarga de archivos | Recupera objetos almacenados. |
-| Eliminación de archivos | Elimina objetos del almacenamiento. |
-| Gestión de buckets | Organiza los archivos mediante buckets. |
-| Persistencia | Conserva los archivos mediante volúmenes Docker. |
-| Verificación de conexión | Comprueba la disponibilidad del servicio al iniciar Spring Boot. |
-
-#### Seguridad del almacenamiento
-
-- Credenciales administradas mediante variables de entorno.
-- Acceso al almacenamiento mediante el SDK de MinIO.
-- Separación entre el almacenamiento de archivos y la base de datos MySQL.
-- Persistencia de archivos mediante volúmenes Docker.
-- Acceso controlado desde el backend.
-- Evitar la exposición pública de archivos sin autorización.
-
-## Configuración de autenticación y seguridad
-
-La autenticación se implementa mediante Spring Security y JWT, utilizando un mecanismo de Access Token y Refresh Token para gestionar el acceso de los usuarios.
-
-### Tecnologías utilizadas
-
-- **Spring Security:** gestión de autenticación y autorización.
-- **JWT:** generación y validación de tokens de acceso.
-- **Access Token:** permite acceder a los endpoints protegidos.
-- **Refresh Token:** permite renovar el Access Token cuando expira.
-- **Cookies HttpOnly:** almacenamiento de los tokens para evitar su acceso directo desde JavaScript.
-- **BCrypt:** cifrado de contraseñas antes de almacenarlas.
-- **Redis:** almacenamiento y validación de tokens, así como control de su renovación y revocación.
-- **MySQL:** almacenamiento de usuarios, roles, permisos y sesiones.
-
-### Gestión de tokens
-
-| Token | Función |
-|---|---|
-| Access Token | Autoriza las solicitudes a los endpoints protegidos. |
-| Refresh Token | Permite generar un nuevo Access Token sin solicitar nuevamente las credenciales. |
-
-### Flujo de autenticación
-
-1. El usuario ingresa sus credenciales desde Angular.
-2. Spring Security valida las credenciales.
-3. Se crea una sesión de usuario en MySQL.
-4. Se generan el Access Token y el Refresh Token.
-5. Los tokens se envían mediante cookies `HttpOnly`.
-6. Redis permite controlar la validez de los tokens.
-7. El backend valida el Access Token en las solicitudes protegidas.
-8. Cuando expira el Access Token, Angular solicita su renovación utilizando el Refresh Token.
-9. Al cerrar sesión, se revocan los tokens y se invalida la sesión correspondiente.
-
-### Seguridad adicional
-
-- Contraseñas almacenadas mediante BCrypt.
-- Validación del estado del usuario.
-- Control de sesiones activas y revocadas.
-- Validación de roles y permisos.
-- Renovación de tokens mediante Refresh Token.
-- Cookies configuradas con `HttpOnly` y `Secure` en producción mediante HTTPS.
-- Configuración de CORS para permitir solicitudes desde el frontend autorizado.
-
-## Configuración de variables de entorno
-
-Las credenciales y configuraciones sensibles se gestionan mediante variables de entorno para evitar su exposición directa en el repositorio.
+### Configuración de variables de entorno
 
 Archivo: `infraestructura/.env`
 
@@ -290,10 +109,200 @@ MINIO_ACCESS_KEY=storage_admin
 MINIO_SECRET_KEY=storage_password_123
 ```
 
-El archivo `.env` debe mantenerse fuera del control de versiones mediante `.gitignore`.
+Las credenciales deben ser reemplazadas por valores seguros en entornos de producción.
 
-```gitignore
-.env
+### Ejecución de infraestructura
+
+Desde la raíz del proyecto:
+
+```bash
+docker compose -f infraestructura/docker-compose.yml up -d
 ```
 
-En producción se deben utilizar credenciales seguras y evitar el uso de valores predeterminados.
+Verificar los servicios:
+
+```bash
+docker compose -f infraestructura/docker-compose.yml ps
+```
+
+Consultar logs:
+
+```bash
+docker compose -f infraestructura/docker-compose.yml logs -f
+```
+
+Detener los servicios:
+
+```bash
+docker compose -f infraestructura/docker-compose.yml down
+```
+
+Los volúmenes persistentes se conservan al detener los contenedores.
+
+## Seguridad y autenticación
+
+La seguridad del sistema se implementa mediante Spring Security y JWT, incorporando mecanismos de autenticación, autorización y gestión de sesiones.
+
+### Características
+
+- Autenticación mediante Access Token y Refresh Token.
+- Contraseñas cifradas mediante BCrypt.
+- Cookies `HttpOnly` para el almacenamiento de tokens.
+- Validación de sesiones.
+- Control de acceso basado en roles y permisos.
+- Gestión de sesiones mediante MySQL.
+- Gestión de tokens mediante Redis.
+- Protección de endpoints.
+- Configuración de CORS.
+
+### Flujo de autenticación
+
+```text
+Angular
+   │
+   ▼
+Solicitud de autenticación
+   │
+   ▼
+Spring Security
+   │
+   ▼
+Validación de credenciales
+   │
+   ▼
+Creación de sesión en MySQL
+   │
+   ▼
+Generación de JWT
+   │
+   ├── Access Token
+   └── Refresh Token
+   │
+   ▼
+Cookies HttpOnly
+   │
+   ▼
+Acceso a recursos protegidos
+```
+
+## Backend
+
+El backend expone una API REST para la gestión de las funcionalidades del sistema.
+
+### Características
+
+- Arquitectura hexagonal.
+- Separación de dominio, aplicación e infraestructura.
+- API REST.
+- Persistencia mediante Spring Data JPA.
+- Gestión centralizada de excepciones.
+- Validación de datos.
+- Seguridad basada en JWT.
+- Documentación mediante Swagger / OpenAPI.
+
+## Frontend
+
+El frontend está desarrollado con Angular y consume los servicios REST del backend.
+
+### Características
+
+- Arquitectura modular.
+- Componentes reutilizables.
+- Formularios reactivos.
+- Integración con API REST.
+- Gestión de autenticación.
+- Protección de rutas.
+- Interfaz basada en Angular Material.
+
+## Base de datos
+
+MySQL se utiliza como sistema de persistencia principal.
+
+La base de datos centraliza la información correspondiente a usuarios, roles, permisos, sesiones y entidades del dominio escolar.
+
+Redis y MinIO complementan la persistencia mediante almacenamiento temporal y almacenamiento de objetos, respectivamente.
+
+## Documentación de la API
+
+La documentación de los endpoints se genera mediante Swagger / OpenAPI.
+
+| Recurso      | URL                                                          |
+| ------------ | ------------------------------------------------------------ |
+| Swagger UI   | `http://localhost:8090/colegio/api/v1/swagger-ui/index.html` |
+| API Base URL | `http://localhost:8090/colegio/api/v1`                       |
+
+## Requisitos
+
+- Java 21 o versión compatible con el proyecto.
+- Node.js y npm.
+- Angular CLI.
+- MySQL.
+- Docker.
+- Docker Compose.
+
+## Ejecución del proyecto
+
+### 1. Iniciar infraestructura
+
+```bash
+docker compose -f infraestructura/docker-compose.yml up -d
+```
+
+### 2. Configurar variables de entorno
+
+Configurar las variables requeridas por el backend en el archivo `.env` correspondiente.
+
+### 3. Ejecutar backend
+
+Desde el directorio `backend/gestion-escolar-api`:
+
+```bash
+./mvnw spring-boot:run
+```
+
+### 4. Ejecutar frontend
+
+Desde el directorio `frontend/gestion-escolar-web`:
+
+```bash
+npm install
+ng serve
+```
+
+El frontend estará disponible en:
+
+```text
+http://localhost:4200
+```
+
+## Configuración de Git
+
+Las credenciales y archivos de configuración sensibles no deben incluirse en el repositorio.
+
+Ejemplo de `.gitignore`:
+
+```gitignore
+# Environment
+.env
+.env.*
+
+# Java / Maven
+target/
+
+# Angular / Node
+node_modules/
+dist/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Logs
+*.log
+```
+
+---
+
+**Sistema de Gestión Escolar**  
+Plataforma desarrollada con Java, Spring Boot y Angular.
