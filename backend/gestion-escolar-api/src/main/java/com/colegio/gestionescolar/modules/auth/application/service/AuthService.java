@@ -16,10 +16,11 @@ import com.colegio.gestionescolar.modules.auth.domain.port.repository.UserReposi
 import com.colegio.gestionescolar.modules.auth.domain.port.usecase.AuthUseCase;
 import com.colegio.gestionescolar.shared.exception.general.BusinessException;
 import com.colegio.gestionescolar.shared.exception.general.ResourceNotFoundException;
+import com.colegio.gestionescolar.shared.http.port.CookiePort;
+import com.colegio.gestionescolar.shared.security.config.JwtProperties;
 import com.colegio.gestionescolar.shared.security.port.*;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -41,11 +42,11 @@ public class AuthService implements AuthUseCase {
     private final AuthMapper authMapper;
     private final UserMapper userMapper;
 
-    @Value("${app.jwt.access-token-expiration}")
-    private long accessTokenExpiration;
+    private static final String JWT_COOKIE = "jwt";
+    private static final String REFRESH_TOKEN_COOKIE = "refresh_token";
+    private static final int MAX_AGE = 7 * 24 * 60 * 60;
 
-    @Value("${app.jwt.refresh-token-expiration}")
-    private long refreshTokenExpiration;
+    private final JwtProperties jwtProperties;
 
     @Override
     public AuthResponse login(LoginRequest request, String ip, String userAgent) {
@@ -66,7 +67,7 @@ public class AuthService implements AuthUseCase {
                 userAgent,
                 ip,
                 now,
-                refreshTokenExpiration
+                jwtProperties.refreshTokenExpiration()
         );
 
         session = sessionRepositoryPort.save(session);
@@ -84,18 +85,19 @@ public class AuthService implements AuthUseCase {
         accessTokenService.save(
                 sessionId,
                 accessToken,
-                accessTokenExpiration
+                jwtProperties.accessTokenExpiration()
         );
 
         String refreshToken = refreshTokenService.generate(sessionId);
 
-        cookiePort.saveJwt(accessToken);
-        cookiePort.saveRefreshToken(refreshToken);
+        cookiePort.save(JWT_COOKIE, accessToken,MAX_AGE);
+
+        cookiePort.save(REFRESH_TOKEN_COOKIE,refreshToken,MAX_AGE);
 
         TokenResponse tokens = authMapper.toTokenResponse(
                 accessToken,
                 refreshToken,
-                accessTokenExpiration
+                jwtProperties.accessTokenExpiration()
         );
 
         return authMapper.toAuthResponse(user, tokens);
@@ -111,8 +113,7 @@ public class AuthService implements AuthUseCase {
 
         LocalDateTime now = LocalDateTime.now();
 
-        if (session.getStatus() != StateEnum.ACTIVE
-                || !session.getExpiresAt().isAfter(now)) {
+        if (session.getStatus() != StateEnum.ACTIVE || !session.getExpiresAt().isAfter(now)) {
 
             refreshTokenService.revoke(sessionId);
             accessTokenService.revoke(sessionId);
@@ -146,16 +147,18 @@ public class AuthService implements AuthUseCase {
         accessTokenService.save(
                 sessionId,
                 newAccessToken,
-                accessTokenExpiration
+                jwtProperties.accessTokenExpiration()
         );
 
-        cookiePort.saveJwt(newAccessToken);
-        cookiePort.saveRefreshToken(newRefreshToken);
+        cookiePort.save(JWT_COOKIE, newAccessToken,MAX_AGE);
+        cookiePort.save(REFRESH_TOKEN_COOKIE,newRefreshToken,MAX_AGE);
 
         session.setLastActivity(now);
 
         session.setExpiresAt(
-                now.plusNanos(refreshTokenExpiration * 1_000_000)
+                now.plusNanos(
+                        jwtProperties.refreshTokenExpiration() * 1_000_000
+                )
         );
 
         sessionRepositoryPort.save(session);
@@ -163,7 +166,7 @@ public class AuthService implements AuthUseCase {
         return authMapper.toTokenResponse(
                 newAccessToken,
                 newRefreshToken,
-                accessTokenExpiration
+                jwtProperties.accessTokenExpiration()
         );
     }
 
@@ -181,8 +184,8 @@ public class AuthService implements AuthUseCase {
             sessionRepositoryPort.save(session);
         }
 
-        cookiePort.deleteJwt();
-        cookiePort.deleteRefreshToken();
+        cookiePort.delete(JWT_COOKIE);
+        cookiePort.delete(REFRESH_TOKEN_COOKIE);
 
         refreshTokenService.revoke(sessionId);
         accessTokenService.revoke(sessionId);

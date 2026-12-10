@@ -1,12 +1,14 @@
 
 package com.colegio.gestionescolar.shared.security.service;
 
+import com.colegio.gestionescolar.shared.cache.port.RedisPort;
+import com.colegio.gestionescolar.shared.exception.general.InternalServerException;
 import com.colegio.gestionescolar.shared.exception.general.UnauthorizedException;
+
+import com.colegio.gestionescolar.shared.security.config.JwtProperties;
 import com.colegio.gestionescolar.shared.security.port.RefreshTokenPort;
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Value;
-import org.springframework.data.redis.core.StringRedisTemplate;
-import org.springframework.data.redis.core.script.DefaultRedisScript;
+
 import org.springframework.stereotype.Service;
 
 import java.nio.charset.StandardCharsets;
@@ -15,28 +17,26 @@ import java.security.NoSuchAlgorithmException;
 import java.security.SecureRandom;
 import java.time.Duration;
 import java.util.Base64;
-import java.util.List;
 
 @Service
 @RequiredArgsConstructor
 public class RefreshTokenService implements RefreshTokenPort {
 
-    private final StringRedisTemplate redisTemplate;
+    private final RedisPort redisPort;
 
     private final SecureRandom secureRandom = new SecureRandom();
 
-    @Value("${app.jwt.refresh-token-expiration}")
-    private long refreshTokenExpiration;
+    private final JwtProperties jwtProperties;
 
     @Override
     public String generate(Long sessionId) {
 
         String refreshToken = buildToken(sessionId);
 
-        redisTemplate.opsForValue().set(
+        redisPort.saveString(
                 buildKey(sessionId),
                 calculateHash(refreshToken),
-                Duration.ofMillis(refreshTokenExpiration)
+                Duration.ofMillis(jwtProperties.refreshTokenExpiration())
         );
 
         return refreshToken;
@@ -53,44 +53,18 @@ public class RefreshTokenService implements RefreshTokenPort {
 
         String newRefreshToken = buildToken(sessionId);
 
-        Long result = redisTemplate.execute(
-                createRotationScript(),
-                List.of(buildKey(sessionId)),
+        boolean rotated = redisPort.replaceIfEquals(
+                buildKey(sessionId),
                 calculateHash(currentRefreshToken),
                 calculateHash(newRefreshToken),
-                String.valueOf(refreshTokenExpiration)
+                Duration.ofMillis(jwtProperties.refreshTokenExpiration())
         );
 
-        if (!Long.valueOf(1).equals(result)) {
+        if (!rotated) {
             throw new UnauthorizedException("Refresh token inválido o expirado");
         }
 
         return newRefreshToken;
-    }
-
-    private DefaultRedisScript<Long> createRotationScript() {
-
-        String script = """
-                local actual = redis.call('GET', KEYS[1])
-
-                if not actual then
-                    return 0
-                end
-
-                if actual ~= ARGV[1] then
-                    return 2
-                end
-
-                redis.call('PSETEX', KEYS[1], ARGV[3], ARGV[2])
-
-                return 1
-                """;
-
-        DefaultRedisScript<Long> redisScript = new DefaultRedisScript<>();
-        redisScript.setScriptText(script);
-        redisScript.setResultType(Long.class);
-
-        return redisScript;
     }
 
     @Override
@@ -121,7 +95,7 @@ public class RefreshTokenService implements RefreshTokenPort {
 
     @Override
     public void revoke(Long sessionId) {
-        redisTemplate.delete(buildKey(sessionId));
+        redisPort.delete(buildKey(sessionId));
     }
 
     private String buildToken(Long sessionId) {
@@ -149,10 +123,7 @@ public class RefreshTokenService implements RefreshTokenPort {
             return Base64.getEncoder().encodeToString(hash);
 
         } catch (NoSuchAlgorithmException exception) {
-            throw new IllegalStateException(
-                    "No se pudo calcular el hash del Refresh Token",
-                    exception
-            );
+            throw new InternalServerException("No se pudo calcular el hash del Refresh Token");
         }
     }
 

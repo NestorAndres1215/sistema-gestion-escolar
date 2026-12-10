@@ -1,4 +1,4 @@
-package com.colegio.gestionescolar.shared.config;
+package com.colegio.gestionescolar.shared.cache.config;
 
 import org.springframework.cache.annotation.EnableCaching;
 import org.springframework.context.annotation.Configuration;

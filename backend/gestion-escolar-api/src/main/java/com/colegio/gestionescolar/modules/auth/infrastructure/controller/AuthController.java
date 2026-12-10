@@ -6,7 +6,7 @@ import com.colegio.gestionescolar.modules.auth.application.dto.response.AuthResp
 import com.colegio.gestionescolar.modules.auth.application.dto.response.TokenResponse;
 import com.colegio.gestionescolar.modules.auth.application.dto.response.UserResponse;
 import com.colegio.gestionescolar.modules.auth.domain.port.usecase.AuthUseCase;
-import com.colegio.gestionescolar.shared.security.port.CookiePort;
+import com.colegio.gestionescolar.shared.http.port.CookiePort;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;

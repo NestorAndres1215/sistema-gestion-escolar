@@ -1,3 +1,4 @@
+
 package com.colegio.gestionescolar.modules.auth.application.service;
 
 import com.colegio.gestionescolar.modules.auth.application.dto.response.SessionResponse;
@@ -6,12 +7,14 @@ import com.colegio.gestionescolar.modules.auth.domain.enums.StateEnum;
 import com.colegio.gestionescolar.modules.auth.domain.model.Session;
 import com.colegio.gestionescolar.modules.auth.domain.port.repository.SessionRepositoryPort;
 import com.colegio.gestionescolar.modules.auth.domain.port.usecase.SessionUseCase;
+import com.colegio.gestionescolar.shared.cache.port.RedisPort;
 import com.colegio.gestionescolar.shared.exception.general.ResourceNotFoundException;
 import com.colegio.gestionescolar.shared.security.port.RefreshTokenPort;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.time.Duration;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -23,18 +26,60 @@ public class SessionService implements SessionUseCase {
     private final SessionRepositoryPort sessionRepositoryPort;
     private final SessionMapper sessionMapper;
     private final RefreshTokenPort refreshTokenService;
+    private final RedisPort redisPort;
+
+    private static final Duration CACHE_EXPIRATION = Duration.ofMinutes(5);
+
+    private static final String CACHE_SESSIONS_BY_USER = "cache:sessions:user:";
+    private static final String CACHE_SESSION_BY_ID = "cache:sessions:id:";
 
     @Override
     public List<SessionResponse> findByUserId(Long userId) {
-        return sessionRepositoryPort.findByUserId(userId)
+
+        // Caché: consulta y guarda las sesiones del usuario.
+        String cacheKey = CACHE_SESSIONS_BY_USER + userId;
+
+        List<SessionResponse> cachedSessions = redisPort.findList(
+                cacheKey,
+                SessionResponse.class
+        );
+
+        if (cachedSessions != null) {
+            return cachedSessions;
+        }
+
+        List<SessionResponse> sessions = sessionRepositoryPort.findByUserId(userId)
                 .stream()
                 .map(sessionMapper::toResponse)
                 .toList();
+
+        redisPort.saveList(cacheKey, sessions, CACHE_EXPIRATION);
+
+        return sessions;
     }
 
     @Override
     public SessionResponse findById(Long sessionId, Long userId) {
-        return sessionMapper.toResponse(getSessionByIdAndUserId(sessionId, userId));
+
+        // Caché: consulta y guarda la sesión por ID y usuario.
+        String cacheKey = CACHE_SESSION_BY_ID + userId + ":" + sessionId;
+
+        SessionResponse cachedSession = redisPort.find(
+                cacheKey,
+                SessionResponse.class
+        );
+
+        if (cachedSession != null) {
+            return cachedSession;
+        }
+
+        SessionResponse session = sessionMapper.toResponse(
+                getSessionByIdAndUserId(sessionId, userId)
+        );
+
+        redisPort.save(cacheKey, session, CACHE_EXPIRATION);
+
+        return session;
     }
 
     private Session getSessionByIdAndUserId(Long sessionId, Long userId) {
@@ -46,6 +91,7 @@ public class SessionService implements SessionUseCase {
 
     @Override
     public void revoke(Long sessionId, Long userId) {
+
         Session session = getSessionByIdAndUserId(sessionId, userId);
 
         if (session.getStatus() == StateEnum.ACTIVE) {
@@ -56,12 +102,14 @@ public class SessionService implements SessionUseCase {
             sessionRepositoryPort.save(session);
         }
 
-        // Eliminar Refresh Token de Redis
+        // Caché: invalida las consultas de la sesión y del usuario.
+        invalidateSessionCache(sessionId, userId);
+
+        // Eliminar Refresh Token de Redis.
         refreshTokenService.revoke(sessionId);
     }
 
     @Override
-    @Transactional
     public void revokeAll(Long userId) {
 
         List<Session> sessions = sessionRepositoryPort
@@ -76,10 +124,21 @@ public class SessionService implements SessionUseCase {
 
         sessions.forEach(sessionRepositoryPort::save);
 
-        // Eliminar todos los Refresh Tokens de Redis
-        sessions.forEach(session ->
-                refreshTokenService.revoke(session.getId())
-        );
+        // Caché: invalida las consultas de las sesiones del usuario.
+        redisPort.delete(CACHE_SESSIONS_BY_USER + userId);
+
+        sessions.forEach(session -> {
+            redisPort.delete(
+                    CACHE_SESSION_BY_ID + userId + ":" + session.getId()
+            );
+
+            // Eliminar Refresh Token de Redis.
+            refreshTokenService.revoke(session.getId());
+        });
     }
 
+    private void invalidateSessionCache(Long sessionId, Long userId) {
+        redisPort.delete(CACHE_SESSIONS_BY_USER + userId);
+        redisPort.delete(CACHE_SESSION_BY_ID + userId + ":" + sessionId);
+    }
 }

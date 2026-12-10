@@ -4,7 +4,7 @@ package com.colegio.gestionescolar.shared.security.jwt;
 import com.colegio.gestionescolar.modules.auth.domain.port.repository.SessionRepositoryPort;
 import com.colegio.gestionescolar.modules.auth.domain.enums.StateEnum;
 import com.colegio.gestionescolar.modules.auth.domain.model.Session;
-import com.colegio.gestionescolar.shared.security.port.CookiePort;
+import com.colegio.gestionescolar.shared.http.port.CookiePort;
 import com.colegio.gestionescolar.shared.security.port.TokenAuthenticationPort;
 import com.colegio.gestionescolar.shared.security.service.AccessTokenService;
 import jakarta.servlet.FilterChain;

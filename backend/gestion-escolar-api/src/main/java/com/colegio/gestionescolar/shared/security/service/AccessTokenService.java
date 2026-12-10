@@ -1,9 +1,9 @@
 
 package com.colegio.gestionescolar.shared.security.service;
 
+import com.colegio.gestionescolar.shared.cache.port.RedisPort;
 import com.colegio.gestionescolar.shared.security.port.AccessTokenPort;
 import lombok.RequiredArgsConstructor;
-import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.stereotype.Service;
 
 import java.nio.charset.StandardCharsets;
@@ -16,11 +16,11 @@ import java.util.Base64;
 @RequiredArgsConstructor
 public class AccessTokenService implements AccessTokenPort {
 
-    private final StringRedisTemplate redisTemplate;
+    private final RedisPort redisPort;
 
     @Override
     public void save(Long sessionId, String accessToken, long expirationMs) {
-        redisTemplate.opsForValue().set(
+        redisPort.saveString(
                 buildKey(sessionId),
                 calculateHash(accessToken),
                 Duration.ofMillis(expirationMs)
@@ -29,7 +29,7 @@ public class AccessTokenService implements AccessTokenPort {
 
     @Override
     public boolean isValid(Long sessionId, String accessToken) {
-        String storedHash = redisTemplate.opsForValue().get(buildKey(sessionId));
+        String storedHash = redisPort.findString(buildKey(sessionId));
 
         if (storedHash == null) {
             return false;
@@ -40,7 +40,7 @@ public class AccessTokenService implements AccessTokenPort {
 
     @Override
     public void revoke(Long sessionId) {
-        redisTemplate.delete(buildKey(sessionId));
+        redisPort.delete(buildKey(sessionId));
     }
 
     private String buildKey(Long sessionId) {

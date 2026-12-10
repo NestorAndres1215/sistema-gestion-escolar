@@ -2,6 +2,7 @@
 package com.colegio.gestionescolar.shared.cache.adapter;
 
 import com.colegio.gestionescolar.shared.cache.port.RedisPort;
+import com.colegio.gestionescolar.shared.exception.general.InternalServerException;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JavaType;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -15,12 +16,14 @@ import java.util.List;
 
 @Service
 @RequiredArgsConstructor
-public class RedisService implements RedisPort {
+public class RedisAdapter implements RedisPort {
 
     private final StringRedisTemplate redisTemplate;
 
     private final ObjectMapper objectMapper;
 
+
+    /* Guarda un objeto. */
     @Override
     public void save(String key, Object value, Duration expiration) {
 
@@ -30,13 +33,11 @@ public class RedisService implements RedisPort {
             redisTemplate.opsForValue().set(key, json, expiration);
 
         } catch (JsonProcessingException exception) {
-            throw new IllegalStateException(
-                    "No se pudo serializar la información para Redis",
-                    exception
-            );
+            throw new InternalServerException("No se pudo serializar la información para Redis");
         }
     }
 
+    /* Recupera un objeto por tipo. */
     @Override
     public <T> T find(String key, Class<T> type) {
 
@@ -50,22 +51,17 @@ public class RedisService implements RedisPort {
             return objectMapper.readValue(json, type);
 
         } catch (JsonProcessingException exception) {
-            throw new IllegalStateException(
-                    "No se pudo deserializar la información de Redis",
-                    exception
-            );
+            throw new InternalServerException("No se pudo deserializer la información de Redis");
         }
     }
 
+    /* Guarda una lista. */
     @Override
-    public void saveList(
-            String key,
-            List<?> values,
-            Duration expiration
-    ) {
+    public void saveList(String key, List<?> values, Duration expiration) {
         save(key, values, expiration);
     }
 
+    /* Recupera una lista por tipo. */
     @Override
     public <T> List<T> findList(String key, Class<T> elementType) {
 
@@ -82,13 +78,11 @@ public class RedisService implements RedisPort {
             return objectMapper.readValue(json, listType);
 
         } catch (JsonProcessingException exception) {
-            throw new IllegalStateException(
-                    "No se pudo deserializar la lista almacenada en Redis",
-                    exception
-            );
+            throw new InternalServerException("No se pudo deserializer la lista almacenada en Redis");
         }
     }
 
+    /* Guarda una cadena de texto. */
     @Override
     public void saveString(
             String key,
@@ -98,21 +92,25 @@ public class RedisService implements RedisPort {
         redisTemplate.opsForValue().set(key, value, expiration);
     }
 
+    /* Recupera una cadena de texto. */
     @Override
     public String findString(String key) {
         return redisTemplate.opsForValue().get(key);
     }
 
+    /* Elimina una clave. */
     @Override
     public void delete(String key) {
         redisTemplate.delete(key);
     }
 
+    /* Verifica si existe una clave. */
     @Override
     public boolean exists(String key) {
         return Boolean.TRUE.equals(redisTemplate.hasKey(key));
     }
 
+    /* Reemplaza un valor si coincide con el actual. */
     @Override
     public boolean replaceIfEquals(
             String key,

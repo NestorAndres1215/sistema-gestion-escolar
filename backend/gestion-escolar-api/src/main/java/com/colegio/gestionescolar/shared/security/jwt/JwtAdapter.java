@@ -29,7 +29,11 @@ public class JwtAdapter implements TokenProviderPort {
     }
 
     @Override
-    public String generateToken(Long userId, List<String> roles, Long sessionId) {
+    public String generateToken(
+            Long userId,
+            List<String> roles,
+            Long sessionId
+    ) {
 
         Instant now = Instant.now();
 
@@ -92,7 +96,8 @@ public class JwtAdapter implements TokenProviderPort {
 
     private <T> T extractClaim(
             String token,
-            Function<Claims, T> resolver) {
+            Function<Claims, T> resolver
+    ) {
 
         Claims claims = extractAllClaims(token);
 

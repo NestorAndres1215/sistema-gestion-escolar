@@ -1,3 +1,4 @@
+
 package com.colegio.gestionescolar.modules.menu.application.service;
 
 import com.colegio.gestionescolar.modules.menu.application.dto.response.MenuResponse;
@@ -5,10 +6,12 @@ import com.colegio.gestionescolar.modules.menu.application.mapper.MenuResponseMa
 import com.colegio.gestionescolar.modules.menu.domain.model.Menu;
 import com.colegio.gestionescolar.modules.menu.domain.port.repository.MenuRepositoryPort;
 import com.colegio.gestionescolar.modules.menu.domain.port.usecase.MenuUseCase;
+import com.colegio.gestionescolar.shared.cache.port.RedisPort;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.Duration;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -22,10 +25,24 @@ public class MenuService implements MenuUseCase {
 
     private final MenuRepositoryPort menuRepositoryPort;
     private final MenuResponseMapper menuResponseMapper;
+    private final RedisPort redisPort;
+
+    private static final Duration CACHE_EXPIRATION = Duration.ofMinutes(30);
 
     @Override
     @Transactional(readOnly = true)
     public List<MenuResponse> findAllWithChildren(List<String> roles) {
+
+        String cacheKey = buildCacheKey(roles);
+
+        List<MenuResponse> cachedMenus = redisPort.findList(
+                cacheKey,
+                MenuResponse.class
+        );
+
+        if (cachedMenus != null) {
+            return cachedMenus;
+        }
 
         List<Menu> menus = menuRepositoryPort.findAllWithChildren();
 
@@ -33,9 +50,26 @@ public class MenuService implements MenuUseCase {
 
         Set<String> userRoles = Set.copyOf(roles);
 
-        return filterMenusByRoles(menus, menusById, userRoles).stream()
+        List<MenuResponse> responses = filterMenusByRoles(
+                menus,
+                menusById,
+                userRoles
+        ).stream()
                 .map(menuResponseMapper::toResponse)
                 .toList();
+
+        redisPort.saveList(cacheKey, responses, CACHE_EXPIRATION);
+
+        return responses;
+    }
+
+    private String buildCacheKey(List<String> roles) {
+        String rolesKey = roles.stream()
+                .filter(Objects::nonNull)
+                .sorted()
+                .collect(Collectors.joining(","));
+
+        return "cache:menu:" + rolesKey;
     }
 
     private Map<Long, Menu> getMenusById() {

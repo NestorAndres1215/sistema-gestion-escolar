@@ -1,4 +1,4 @@
-package com.colegio.gestionescolar.shared.security.port;
+package com.colegio.gestionescolar.shared.http.port;
 
 import jakarta.servlet.http.Cookie;
 

@@ -1,7 +1,7 @@
 
-package com.colegio.gestionescolar.shared.security.adapter;
+package com.colegio.gestionescolar.shared.http.adapter;
 
-import com.colegio.gestionescolar.shared.security.port.CookiePort;
+import com.colegio.gestionescolar.shared.http.port.CookiePort;
 import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
@@ -13,6 +13,7 @@ public class CookieAdapter implements CookiePort {
 
     private final HttpServletResponse response;
 
+    // Obtiene el valor de una cookie por su nombre.
     @Override
     public String getValue(Cookie[] cookies, String cookieName) {
 
@@ -29,6 +30,7 @@ public class CookieAdapter implements CookiePort {
         return null;
     }
 
+    // Crea y guarda una cookie HTTP con el nombre, valor y tiempo de expiración especificados.
     @Override
     public void save(String name, String value, int maxAge) {
         Cookie cookie = new Cookie(name, value);
@@ -40,6 +42,7 @@ public class CookieAdapter implements CookiePort {
         response.addCookie(cookie);
     }
 
+    // Elimina una cookie estableciendo su tiempo de expiración en cero.
     @Override
     public void delete(String name) {
         save(name, "", 0);

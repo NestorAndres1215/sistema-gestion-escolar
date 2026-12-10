@@ -1,3 +1,4 @@
+
 package com.colegio.gestionescolar.modules.auth.application.service;
 
 import com.colegio.gestionescolar.modules.auth.application.dto.request.PasswordRequest;
@@ -12,11 +13,14 @@ import com.colegio.gestionescolar.modules.auth.domain.port.repository.RoleReposi
 import com.colegio.gestionescolar.modules.auth.domain.port.repository.UserRepositoryPort;
 import com.colegio.gestionescolar.modules.auth.domain.port.repository.UserStatusRepositoryPort;
 import com.colegio.gestionescolar.modules.auth.domain.port.usecase.UserUseCase;
+import com.colegio.gestionescolar.shared.cache.port.RedisPort;
 import com.colegio.gestionescolar.shared.exception.general.ResourceNotFoundException;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+
+import java.time.Duration;
 
 @Service
 @RequiredArgsConstructor
@@ -29,6 +33,12 @@ public class UserService implements UserUseCase {
     private final UserStatusRepositoryPort userStatusRepositoryPort;
     private final PasswordEncoder passwordEncoder;
     private final PasswordValidator passwordValidator;
+    private final RedisPort redisPort;
+
+    private static final Duration CACHE_EXPIRATION = Duration.ofMinutes(30);
+
+    private static final String CACHE_USER_BY_ID = "cache:users:id:";
+    private static final String CACHE_USER_BY_EMAIL = "cache:users:email:";
 
     @Override
     @Transactional
@@ -50,6 +60,7 @@ public class UserService implements UserUseCase {
     }
 
     @Override
+    @Transactional
     public UserResponse update(Long id, String email, String username, String role) {
 
         User existingUser = findUserById(id);
@@ -61,6 +72,9 @@ public class UserService implements UserUseCase {
 
         User updatedUser = userRepositoryPort.save(existingUser);
 
+        // Caché: invalida los datos del usuario actualizado.
+        invalidateUserCache(id, existingUser.getEmail(), email);
+
         return userMapper.toResponse(updatedUser);
     }
 
@@ -71,19 +85,59 @@ public class UserService implements UserUseCase {
 
     private UserStatus findUserStatusByName(String name) {
         return userStatusRepositoryPort.findByName(name)
-                .orElseThrow(() -> new ResourceNotFoundException("No existe el estado de usuario " + name));
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "No existe el estado de usuario " + name
+                ));
     }
 
     @Override
+    @Transactional
     public UserResponse findByEmail(String email) {
-        return userRepositoryPort.findByEmail(email)
+
+        // Caché: consulta y guarda el usuario por correo.
+        String cacheKey = CACHE_USER_BY_EMAIL + email;
+
+        UserResponse cachedUser = redisPort.find(
+                cacheKey,
+                UserResponse.class
+        );
+
+        if (cachedUser != null) {
+            return cachedUser;
+        }
+
+        UserResponse user = userRepositoryPort.findByEmail(email)
                 .map(userMapper::toResponse)
-                .orElseThrow(() -> new ResourceNotFoundException("Correo electrónico no encontrado"));
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Correo electrónico no encontrado"
+                ));
+
+        redisPort.save(cacheKey, user, CACHE_EXPIRATION);
+
+        return user;
     }
 
     @Override
+    @Transactional
     public UserResponse findById(Long id) {
-        return userMapper.toResponse(findUserById(id));
+
+        // Caché: consulta y guarda el usuario por ID.
+        String cacheKey = CACHE_USER_BY_ID + id;
+
+        UserResponse cachedUser = redisPort.find(
+                cacheKey,
+                UserResponse.class
+        );
+
+        if (cachedUser != null) {
+            return cachedUser;
+        }
+
+        UserResponse user = userMapper.toResponse(findUserById(id));
+
+        redisPort.save(cacheKey, user, CACHE_EXPIRATION);
+
+        return user;
     }
 
     @Override
@@ -97,6 +151,9 @@ public class UserService implements UserUseCase {
         user.setPassword(passwordEncoder.encode(request.newPassword()));
 
         User updatedUser = userRepositoryPort.save(user);
+
+        // Caché: invalida los datos del usuario.
+        invalidateUserCache(userId, user.getEmail(), user.getEmail());
 
         return userMapper.toResponse(updatedUser);
     }
@@ -121,9 +178,16 @@ public class UserService implements UserUseCase {
         user.setStatus(status);
 
         userRepositoryPort.save(user);
+
+        // Caché: invalida los datos del usuario.
+        invalidateUserCache(id, user.getEmail(), user.getEmail());
     }
 
-
+    private void invalidateUserCache(Long id, String oldEmail, String newEmail) {
+        redisPort.delete(CACHE_USER_BY_ID + id);
+        redisPort.delete(CACHE_USER_BY_EMAIL + oldEmail);
+        redisPort.delete(CACHE_USER_BY_EMAIL + newEmail);
+    }
 
     private User findUserById(Long id) {
         return userRepositoryPort.findById(id)
