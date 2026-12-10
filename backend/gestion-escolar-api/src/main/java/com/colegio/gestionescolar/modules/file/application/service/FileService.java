@@ -1,17 +1,20 @@
 package com.colegio.gestionescolar.modules.file.application.service;
 
 import com.colegio.gestionescolar.modules.file.application.dto.request.FileDownloadRequest;
+import com.colegio.gestionescolar.modules.file.application.dto.response.WebpConversionResponse;
 import com.colegio.gestionescolar.modules.file.domain.port.usecase.FileUseCase;
+import com.colegio.gestionescolar.modules.file.domain.port.usecase.ImageConverterUseCase;
 import com.colegio.gestionescolar.shared.exception.file.FileStorageException;
 import com.colegio.gestionescolar.shared.file.port.StoragePort;
+import com.colegio.gestionescolar.shared.file.validator.ImageFormatValidator;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 
+import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
-import java.time.Duration;
 
 @Service
 @Transactional
@@ -19,6 +22,8 @@ import java.time.Duration;
 public class FileService implements FileUseCase {
 
     private final StoragePort storagePort;
+    private final ImageConverterUseCase imageConverterUseCase;
+    private final ImageFormatValidator imageFormatValidator;
 
     /** Ver archivo. */
     @Override
@@ -32,9 +37,27 @@ public class FileService implements FileUseCase {
         storagePort.delete(storageKey);
     }
 
-    /** Subir imagen a MinIO. */
+    /** Sube un archivo y lo convierte a WebP si es una imagen compatible. */
     @Override
     public void uploadImage(String storageKey, String fileName, MultipartFile file) {
+
+        if (imageFormatValidator.validate(file)) {
+
+            WebpConversionResponse response =
+                    imageConverterUseCase.convertToWebp(file, 80);
+
+            byte[] convertedImage = response.convertedImage();
+
+
+            storagePort.upload(
+                    storageKey,
+                    new ByteArrayInputStream(convertedImage),
+                    convertedImage.length,
+                    "image/webp"
+            );
+
+            return;
+        }
 
         try (InputStream inputStream = file.getInputStream()) {
 
@@ -46,14 +69,14 @@ public class FileService implements FileUseCase {
             );
 
         } catch (IOException exception) {
+
             throw new FileStorageException(
-                    "No se pudo subir la imagen: " + fileName
+                    "No se pudo subir el archivo: " + fileName
             );
         }
     }
 
     /** Actualizar imagen en MinIO. */
-
     @Override
     public void updateImage(String storageKey, String fileName, MultipartFile file) {
 
