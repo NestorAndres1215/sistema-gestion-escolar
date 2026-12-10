@@ -11,11 +11,6 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor
 public class CookieAdapter implements CookiePort {
 
-    private static final String JWT_COOKIE = "jwt";
-    private static final String REFRESH_TOKEN_COOKIE = "refresh_token";
-
-    private static final int MAX_AGE = 7 * 24 * 60 * 60;
-
     private final HttpServletResponse response;
 
     @Override
@@ -35,27 +30,7 @@ public class CookieAdapter implements CookiePort {
     }
 
     @Override
-    public void saveJwt(String token) {
-        addCookie(JWT_COOKIE, token, MAX_AGE);
-    }
-
-    @Override
-    public void deleteJwt() {
-        addCookie(JWT_COOKIE, "", 0);
-    }
-
-    @Override
-    public void saveRefreshToken(String token) {
-        addCookie(REFRESH_TOKEN_COOKIE, token, MAX_AGE);
-    }
-
-    @Override
-    public void deleteRefreshToken() {
-        addCookie(REFRESH_TOKEN_COOKIE, "", 0);
-    }
-
-    private void addCookie(String name, String value, int maxAge) {
-
+    public void save(String name, String value, int maxAge) {
         Cookie cookie = new Cookie(name, value);
         cookie.setHttpOnly(true);
         cookie.setSecure(false);
@@ -64,4 +39,10 @@ public class CookieAdapter implements CookiePort {
 
         response.addCookie(cookie);
     }
+
+    @Override
+    public void delete(String name) {
+        save(name, "", 0);
+    }
+
 }

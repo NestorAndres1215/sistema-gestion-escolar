@@ -6,12 +6,8 @@ public interface CookiePort {
 
     String getValue(Cookie[] cookies, String cookieName);
 
-    void saveJwt(String token);
+    void save(String name, String value, int maxAge);
 
-    void deleteJwt();
-
-    void saveRefreshToken(String token);
-
-    void deleteRefreshToken();
+    void delete(String name);
 
 }
