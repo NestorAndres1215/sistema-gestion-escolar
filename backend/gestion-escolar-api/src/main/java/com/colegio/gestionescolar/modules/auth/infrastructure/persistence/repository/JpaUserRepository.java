@@ -20,6 +20,11 @@ public interface JpaUserRepository extends JpaRepository<UserEntity, Long> {
     })
     Optional<UserEntity> findById(Long id);
 
+    @EntityGraph(attributePaths = {
+            "status",
+            "roles",
+            "roles.permissions"
+    })
     Optional<UserEntity> findByEmail(String email);
 
     Optional<UserEntity> findByUsernameOrEmail(String username, String email);

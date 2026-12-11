@@ -23,12 +23,8 @@ import java.util.Iterator;
 @RequiredArgsConstructor
 public class WebpImageConverterAdapter implements ImageConverterPort {
 
-    private final ImageFormatValidator imageFormatValidator;
-
     @Override
     public byte[] convertToWebp(MultipartFile file, Integer quality) {
-
-        imageFormatValidator.validate(file);
 
         try {
             BufferedImage image = readImage(file);
@@ -99,7 +95,10 @@ public class WebpImageConverterAdapter implements ImageConverterPort {
     }
 
     /* Configura la calidad de compresión. */
-    private void configureCompression(ImageWriteParam parameters, Integer quality) {
+    private void configureCompression(
+            ImageWriteParam parameters,
+            Integer quality
+    ) {
 
         if (parameters.canWriteCompressed()) {
 

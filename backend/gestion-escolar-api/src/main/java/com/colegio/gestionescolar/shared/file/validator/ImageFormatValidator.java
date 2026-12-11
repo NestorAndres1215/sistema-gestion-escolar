@@ -16,20 +16,15 @@ public class ImageFormatValidator {
             "image/jfif"
     );
 
-    public void validate(MultipartFile file) {
+    public boolean validate(MultipartFile file) {
 
         if (file == null || file.isEmpty()) {
-            throw new UnsupportedMediaTypeException("Debes proporcionar una imagen.");
+            return false;
         }
 
         String contentType = file.getContentType();
 
-        if (contentType == null ||
-                !ALLOWED_CONTENT_TYPES.contains(contentType.toLowerCase())) {
-
-            throw new UnsupportedMediaTypeException(
-                    "Formato no permitido. Solo se aceptan JPG, JPEG y PNG."
-            );
-        }
+        return contentType != null
+                && ALLOWED_CONTENT_TYPES.contains(contentType.toLowerCase());
     }
 }
