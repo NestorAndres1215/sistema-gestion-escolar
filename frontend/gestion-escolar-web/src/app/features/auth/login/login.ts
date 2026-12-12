@@ -10,6 +10,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
+import { Button } from '../../../shared/ui/button/button';
 
 @Component({
   imports: [
@@ -19,7 +20,8 @@ import { MatInputModule } from '@angular/material/input';
     MatButtonModule,
     MatFormFieldModule,
     MatInputModule,
-  ],
+    Button
+],
   selector: 'app-login',
   styleUrl: './login.css',
   templateUrl: './login.html',
