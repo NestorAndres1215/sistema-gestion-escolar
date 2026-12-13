@@ -8,6 +8,7 @@
           <span class="logo-placeholder">{{ inicial }}</span>
         }
       </div>
+
       <h1 class="login-title">Bienvenido</h1>
       <p class="login-subtitle">Inicia sesión para continuar</p>
     </div>
@@ -15,12 +16,19 @@
     <form [formGroup]="loginForm" class="login-form">
       <div class="field-group">
         <label class="field-label">Usuario o correo electrónico</label>
+
         <mat-form-field appearance="outline" class="login-field">
-          <input matInput type="email" formControlName="login" autocomplete="email" />
+          <input matInput type="text" formControlName="login" autocomplete="username" />
+
+          @if (loginForm.get('login')?.hasError('required') && loginForm.get('login')?.touched) {
+            <mat-error>El usuario o correo es obligatorio</mat-error>
+          }
         </mat-form-field>
       </div>
+
       <div class="field-group">
         <label class="field-label">Contraseña</label>
+
         <mat-form-field appearance="outline" class="login-field">
           <input
             matInput
@@ -28,16 +36,33 @@
             formControlName="password"
             autocomplete="current-password"
           />
+
           <button mat-icon-button matSuffix type="button" (click)="togglePassword()" tabindex="-1">
-            <mat-icon>{{ hidePassword() ? 'visibility_off' : 'visibility' }}</mat-icon>
+            <mat-icon>
+              {{ hidePassword() ? 'visibility_off' : 'visibility' }}
+            </mat-icon>
           </button>
+
+          @if (
+            loginForm.get('password')?.hasError('required') && loginForm.get('password')?.touched
+          ) {
+            <mat-error>La contraseña es obligatoria</mat-error>
+          }
         </mat-form-field>
       </div>
+
+      @if (errorMessage()) {
+        <div class="login-error">
+          <mat-icon>error</mat-icon>
+          <span>{{ errorMessage() }}</span>
+        </div>
+      }
+
       <div class="login-options" (click)="forgotPassword()">
         <a class="forgot-link">¿Olvidaste tu contraseña?</a>
       </div>
-      <app-button label="Iniciar sesión" icon="login" variant="primary" (clicked)="operar()">
-      </app-button>
+
+      <app-button label="Iniciar sesión" icon="login" variant="primary" (clicked)="operar()" />
     </form>
   </div>
 </div>
