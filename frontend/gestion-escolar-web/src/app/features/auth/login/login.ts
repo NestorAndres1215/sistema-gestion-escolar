@@ -12,6 +12,8 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { Button } from '../../../shared/ui/button/button';
 import { HttpErrorService } from '../../../core/services/http-error.service';
+import { CompanyService } from '../../../core/modules/companies/services/company.service';
+import { FileService } from '../../../core/services/file.service';
 
 @Component({
   imports: [
@@ -30,6 +32,8 @@ import { HttpErrorService } from '../../../core/services/http-error.service';
 export class Login {
   private readonly router = inject(Router);
   private readonly authService = inject(AuthService);
+  private readonly companyService = inject(CompanyService);
+  private readonly fileService = inject(FileService);
   private readonly formBuilder = inject(FormBuilder);
   private readonly httpErrorService = inject(HttpErrorService);
   readonly hidePassword = signal(true);
@@ -91,6 +95,7 @@ export class Login {
       this.errorMessage.set(this.httpErrorService.getMessage(error));
     }
   }
+
   private navigateByRole(roles: Set<string>): void {
     const routes: Record<string, string> = {
       [ROLES.ROLE_ADMIN]: '/admin',
@@ -107,10 +112,20 @@ export class Login {
   }
 
   async ngOnInit(): Promise<void> {
-    // await this.getCompanyLogo();
+    await this.getCompanyLogo();
   }
 
   forgotPassword(): void {
     this.router.navigate(['/auth/olvidar-contrasena']);
+  }
+
+  async getCompanyLogo(): Promise<void> {
+    const company = await firstValueFrom(this.companyService.findByCode('CSM001'));
+
+    this.logoUrl.set(
+      URL.createObjectURL(await firstValueFrom(this.fileService.preview(company.logoUrl, ''))),
+    );
+
+    this.companyName.set(company.name);
   }
 }

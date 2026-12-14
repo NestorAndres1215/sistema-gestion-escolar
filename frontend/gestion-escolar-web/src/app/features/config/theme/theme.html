@@ -1,0 +1,58 @@
+<div class="container">
+  <app-page-header [icon]="icon" [title]="title" [subtitle]="subtitle"></app-page-header>
+
+  <div class="row g-3 mb-4">
+    @for (theme of themes(); track theme.key) {
+      <div class="col-12 col-sm-6 col-lg-4">
+        <div
+          class="theme-card"
+          [class.selected]="selectedKey() === theme.key"
+          [style.--card-main]="theme.colorPrincipal"
+          (click)="select(theme.key)"
+        >
+          <div
+            class="theme-banner"
+            [style.background]="`linear-gradient(135deg, ${theme.colorPrincipal}, ${theme.colorSecundario}, ${theme.colorTercero})`"
+          >
+            <span class="dot" [style.background]="theme.colorPrincipal"></span>
+            <span class="dot" [style.background]="theme.colorSecundario"></span>
+            <span class="dot dot-light" [style.background]="theme.colorTercero"></span>
+          </div>
+
+          <div class="theme-body">
+            <p class="theme-name">{{ theme.name }}</p>
+            <div class="theme-footer">
+              <div
+                class="check-circle"
+                [class.checked]="selectedKey() === theme.key"
+                [style.background]="
+                  selectedKey() === theme.key ? theme.colorPrincipal : 'transparent'
+                "
+              >
+                @if (selectedKey() === theme.key) {
+                  <mat-icon>check</mat-icon>
+                }
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+
+  <div class="apply-section">
+    <div class="preview-colors">
+      @for (color of previewColors; track color) {
+        <span class="preview-dot" [style.background]="color" [matTooltip]="color"> </span>
+      }
+    </div>
+
+    <div class="apply-info">
+      <p class="apply-label">Tema seleccionado</p>
+      <p class="apply-theme-name">{{ currentTheme.name }}</p>
+    </div>
+
+    <app-button label="Aplicar tema" icon="check_circle" variant="primary" (clicked)="applyTheme()">
+    </app-button>
+  </div>
+</div>

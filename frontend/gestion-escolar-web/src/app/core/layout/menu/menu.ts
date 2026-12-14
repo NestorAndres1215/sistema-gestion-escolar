@@ -14,11 +14,20 @@ import { MatDividerModule } from '@angular/material/divider';
   styleUrl: './menu.css',
 })
 export class Menu {
-  @ViewChild('mobileActionsMenu') mobileActionsMenu!: MatMenu;
-  @ViewChild('messageMenu') messageMenu!: MatMenu;
-  @ViewChild('notificationMenu') notificationMenu!: MatMenu;
-  @ViewChild('profileMenu') profileMenu!: MatMenu;
-  @ViewChild('menu') menu!: MatMenu;
+  @ViewChild('mobileActionsMenu')
+  mobileActionsMenu!: MatMenu;
+
+  @ViewChild('messageMenu')
+  messageMenu!: MatMenu;
+
+  @ViewChild('notificationMenu')
+  notificationMenu!: MatMenu;
+
+  @ViewChild('profileMenu')
+  profileMenu!: MatMenu;
+
+  @ViewChild('menu')
+  menu!: MatMenu;
 
   readonly username = input('');
   readonly userRoleName = input('');

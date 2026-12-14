@@ -12,19 +12,14 @@ import { MatSidenav, MatSidenavModule } from '@angular/material/sidenav';
 import { RouterModule } from '@angular/router';
 import { BreakpointObserver } from '@angular/cdk/layout';
 import { firstValueFrom, Subscription } from 'rxjs';
-
 import { Toolbar } from './toolbar/toolbar';
 import { Sidebar } from './sidebar/sidebar';
-
 import { AuthService } from '../auth/service/auth.service';
 import { ROLES } from '../auth/constants/roles';
 import { MenuService } from '../modules/menu/services/menu.service';
 import { MenuResponse } from '../modules/menu/models/menu-response';
-
-type MenuItem = MenuResponse & {
-  mostrarSubMenu: boolean;
-  children: MenuItem[];
-};
+import { MenuItem } from '../modules/menu/models/menu-item';
+import { CompanyService } from '../modules/companies/services/company.service';
 
 @Component({
   selector: 'app-layout',
@@ -34,7 +29,8 @@ type MenuItem = MenuResponse & {
   styleUrl: './layout.css',
 })
 export class Layout implements OnInit, OnDestroy {
-  @ViewChild('sidenav') sidenav!: MatSidenav;
+  @ViewChild('sidenav')
+  sidenav!: MatSidenav;
 
   readonly isMobile = signal(false);
   readonly user = signal<any | null>(null);
@@ -43,16 +39,17 @@ export class Layout implements OnInit, OnDestroy {
   readonly codigo = signal(0);
   readonly mainMenus = signal<MenuItem[]>([]);
   readonly footerText = signal('Sistema seguro · v1.0.0');
-
+  readonly nameSchool = signal('');
   private readonly menuService = inject(MenuService);
   private readonly bp = inject(BreakpointObserver);
   private readonly authService = inject(AuthService);
   private readonly cdr = inject(ChangeDetectorRef);
-
+  private readonly companyService = inject(CompanyService);
   private interval!: ReturnType<typeof setInterval>;
   private bpSub?: Subscription;
 
   async ngOnInit(): Promise<void> {
+    await this.getCompanies();
     await this.getUsername();
     await this.loadMenus();
     this.initBreakpointObserver();
@@ -125,6 +122,11 @@ export class Layout implements OnInit, OnDestroy {
       children: (menu.children ?? []).sort(this.byOrder).map((child) => this.buildMenuTree(child)),
       mostrarSubMenu: false,
     };
+  }
+
+  async getCompanies(): Promise<void> {
+    const company = await firstValueFrom(this.companyService.findByCode('CSM001'));
+    this.nameSchool.set(company.name);
   }
 
   isAdmin = computed(() => this.userRoleName() === ROLES.ROLE_ADMIN);

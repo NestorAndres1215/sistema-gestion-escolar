@@ -6,6 +6,8 @@ import { firstValueFrom } from 'rxjs';
 import { Title } from '@angular/platform-browser';
 import { ThemeService } from './core/services/theme.service';
 import { ThemeOption } from './core/models/theme.model';
+import { CompanyService } from './core/modules/companies/services/company.service';
+import { FileService } from './core/services/file.service';
 
 @Component({
   imports: [RouterOutlet],
@@ -17,32 +19,27 @@ export class App {
   protected readonly title = signal('frontend');
   private readonly themeService = inject(ThemeService);
   private readonly titleService = inject(Title);
+  private readonly configService = inject(CompanyService);
+  private readonly fileService = inject(FileService);
 
   async ngOnInit(): Promise<void> {
     this.themesSystem();
-    //   await this.getCompany();
+    await this.getCompany();
   }
-  /*
   async getCompany(): Promise<void> {
-    const company = await firstValueFrom(this.configService.findByCode('COMSANANDRES'));
+    const company = await firstValueFrom(this.configService.findByCode('CSM001'));
 
     this.titleService.setTitle(company.name);
 
     const link = document.getElementById('appFavicon') as HTMLLinkElement | null;
 
-    if (!link) {
-      return;
+    if (link) {
+      link.href = URL.createObjectURL(
+        await firstValueFrom(this.fileService.preview(company.logoUrl, '')),
+      );
     }
-
-    const logoUrl = this.fileService.getFileUrl(company.logoUrl);
-
-    if (!logoUrl) {
-      return;
-    }
-
-    link.href = `${logoUrl}?v=${Date.now()}`;
   }
-*/
+
   themesSystem(): void {
     const THEMES: ThemeOption[] = [
       {
