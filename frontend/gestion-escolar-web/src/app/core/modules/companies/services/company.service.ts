@@ -2,7 +2,8 @@ import { HttpClient } from '@angular/common/http';
 import { Service, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 import { environment } from '../../../../../environments/environment';
-import { CompanyResponse } from '../models/company.model';
+import { CompanyResponse } from '../models/company-response';
+import { CompanyRequest } from '../models/company-request';
 
 @Service()
 export class CompanyService {
@@ -15,5 +16,17 @@ export class CompanyService {
 
   findById(id: number): Observable<CompanyResponse> {
     return this.http.get<CompanyResponse>(`${this.backendUrl}/companies/${id}`);
+  }
+
+  update(id: number, file: File | undefined, company: CompanyRequest): Observable<CompanyResponse> {
+    const formData = new FormData();
+
+    if (file) {
+      formData.append('file', file);
+    }
+
+    formData.append('company', new Blob([JSON.stringify(company)], { type: 'application/json' }));
+
+    return this.http.put<CompanyResponse>(`${this.backendUrl}/companies/${id}`, formData);
   }
 }

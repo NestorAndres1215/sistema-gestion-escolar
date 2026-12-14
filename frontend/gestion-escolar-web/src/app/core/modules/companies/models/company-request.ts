@@ -1,5 +1,4 @@
-export interface CompanyResponse {
-  id: number;
+export interface CompanyRequest {
   code: string;
   name: string;
   businessName: string;
@@ -9,6 +8,5 @@ export interface CompanyResponse {
   address: string;
   city: string;
   country: string;
-  logoUrl: string;
-  website: string;
+  website?: string | null;
 }
