@@ -1,4 +1,4 @@
-package com.colegio.gestionescolar.shared.security.jwt;
+package com.colegio.gestionescolar.shared.security.adapter;
 
 import com.colegio.gestionescolar.shared.security.config.JwtProperties;
 import com.colegio.gestionescolar.shared.security.port.TokenProviderPort;

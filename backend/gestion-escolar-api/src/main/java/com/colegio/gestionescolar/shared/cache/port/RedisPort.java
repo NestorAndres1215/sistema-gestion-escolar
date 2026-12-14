@@ -36,4 +36,7 @@ public interface RedisPort {
             String newValue,
             Duration expiration
     );
+
+    /* Incrementa un contador y establece su tiempo de expiración.*/
+    Long increment(String key, Duration expiration);
 }

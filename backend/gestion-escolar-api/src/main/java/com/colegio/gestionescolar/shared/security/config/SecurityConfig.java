@@ -38,22 +38,18 @@ public class SecurityConfig {
                 .authenticationProvider(authenticationProvider())
 
                 .authorizeHttpRequests(auth -> auth
-
-                        // Endpoints públicos
-                        // Endpoints públicos
                         .requestMatchers(
                                 "/auth/login",
-                                "/auth/refresh", "/auth/profile",
+                                "/auth/refresh",
+                                "/auth/profile",
+                                "/files/preview",
                                 "/users",
-                                "/companies/**",
+                                "/companies/code/**",
                                 "/verification-code/**",
-                                "/assets/**",
                                 "/v3/api-docs/**",
                                 "/swagger-ui/**",
                                 "/swagger-ui.html"
                         ).permitAll()
-
-                        // Endpoints protegidos
                         .anyRequest().authenticated()
                 )
 

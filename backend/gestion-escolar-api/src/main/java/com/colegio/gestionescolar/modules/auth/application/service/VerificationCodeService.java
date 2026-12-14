@@ -1,8 +1,8 @@
-
 package com.colegio.gestionescolar.modules.auth.application.service;
 
 import com.colegio.gestionescolar.modules.auth.domain.model.User;
 import com.colegio.gestionescolar.modules.auth.domain.port.repository.UserRepositoryPort;
+import com.colegio.gestionescolar.modules.auth.domain.port.usecase.AuthRateLimitUseCase;
 import com.colegio.gestionescolar.modules.auth.domain.port.usecase.VerificationCodeUseCase;
 import com.colegio.gestionescolar.shared.cache.port.RedisPort;
 import com.colegio.gestionescolar.shared.email.port.EmailPort;
@@ -20,9 +20,12 @@ public class VerificationCodeService implements VerificationCodeUseCase {
     private final UserRepositoryPort userRepositoryPort;
     private final RedisPort redisPort;
     private final EmailPort emailPort;
+    private final AuthRateLimitUseCase authRateLimitUseCase;
 
     @Override
     public String passwordRecoveryVerification(String username) {
+
+        authRateLimitUseCase.validatePasswordRecoveryRateLimit(username);
 
         User user = findByEmail(username);
 
@@ -48,6 +51,7 @@ public class VerificationCodeService implements VerificationCodeUseCase {
 
         return "Código de recuperación enviado al correo electrónico";
     }
+
 
     @Override
     public boolean verificationCode(String username, String verificationCode) {

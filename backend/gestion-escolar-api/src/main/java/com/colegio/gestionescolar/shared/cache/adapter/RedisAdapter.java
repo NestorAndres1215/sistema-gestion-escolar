@@ -149,4 +149,17 @@ public class RedisAdapter implements RedisPort {
 
         return Long.valueOf(1).equals(result);
     }
+
+    /* Incrementa un contador y establece su tiempo de expiración si es nuevo. */
+    @Override
+    public Long increment(String key, Duration expiration) {
+
+        Long count = redisTemplate.opsForValue().increment(key);
+
+        if (count != null && count == 1) {
+            redisTemplate.expire(key, expiration);
+        }
+
+        return count;
+    }
 }

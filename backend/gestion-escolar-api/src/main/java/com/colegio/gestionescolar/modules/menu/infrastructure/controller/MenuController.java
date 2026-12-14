@@ -25,12 +25,6 @@ public class MenuController {
     @GetMapping
     public ResponseEntity<List<MenuResponse>> getAllWithChildren(
             @RequestParam List<String> roles) {
-
-        try {
             return ResponseEntity.ok(menuUseCase.findAllWithChildren(roles));
-        } catch (Exception e) {
-            e.printStackTrace();
-            return ResponseEntity.internalServerError().build();
-        }
     }
 }

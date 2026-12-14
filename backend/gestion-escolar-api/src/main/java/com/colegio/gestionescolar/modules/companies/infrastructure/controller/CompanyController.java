@@ -15,12 +15,12 @@ import org.springframework.web.multipart.MultipartFile;
 @RequiredArgsConstructor
 @RestController
 @RequestMapping("/companies")
-@PreAuthorize("hasAuthority('ADMIN')")
+
 public class CompanyController {
 
     private final CompanyUseCase companyUseCase;
 
-
+    @PreAuthorize("hasAuthority('ADMIN')")
     @GetMapping("/{id}")
     public ResponseEntity<CompanyResponse> findById(@PathVariable Long id) {
         return ResponseEntity.ok(companyUseCase.findById(id));

@@ -59,8 +59,7 @@ public class AccessTokenService implements AccessTokenPort {
 
         } catch (NoSuchAlgorithmException exception) {
             throw new IllegalStateException(
-                    "No se pudo calcular el hash del Access Token",
-                    exception
+                    "No se pudo calcular el hash del Access Token"
             );
         }
     }

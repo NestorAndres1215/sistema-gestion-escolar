@@ -19,19 +19,14 @@ public class AuthenticationAdapter implements AuthenticationPort {
 
     @Override
     public User authenticate(String login, String password) {
-
         try {
-            Authentication authentication =
-                    authenticationManager.authenticate(
-                            new UsernamePasswordAuthenticationToken(login, password)
-                    );
+            Authentication authentication = authenticationManager.authenticate(
+                    new UsernamePasswordAuthenticationToken(login, password)
+            );
 
-            CustomUserDetails userDetails = (CustomUserDetails) authentication.getPrincipal();
+            return ((CustomUserDetails) authentication.getPrincipal()).getUser();
 
-            assert userDetails != null;
-            return userDetails.getUser();
-
-        } catch (AuthenticationException ex) {
+        } catch (AuthenticationException | NullPointerException ex) {
             throw new UnauthorizedException("Usuario o contraseña incorrectos");
         }
     }

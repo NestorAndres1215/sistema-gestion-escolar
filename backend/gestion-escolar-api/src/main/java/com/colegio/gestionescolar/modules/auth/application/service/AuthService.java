@@ -13,6 +13,7 @@ import com.colegio.gestionescolar.modules.auth.domain.model.Session;
 import com.colegio.gestionescolar.modules.auth.domain.model.User;
 import com.colegio.gestionescolar.modules.auth.domain.port.repository.SessionRepositoryPort;
 import com.colegio.gestionescolar.modules.auth.domain.port.repository.UserRepositoryPort;
+import com.colegio.gestionescolar.modules.auth.domain.port.usecase.AuthRateLimitUseCase;
 import com.colegio.gestionescolar.modules.auth.domain.port.usecase.AuthUseCase;
 import com.colegio.gestionescolar.shared.exception.general.BusinessException;
 import com.colegio.gestionescolar.shared.exception.general.ResourceNotFoundException;
@@ -22,7 +23,6 @@ import com.colegio.gestionescolar.shared.security.port.*;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -45,22 +45,25 @@ public class AuthService implements AuthUseCase {
     private static final String JWT_COOKIE = "jwt";
     private static final String REFRESH_TOKEN_COOKIE = "refresh_token";
     private static final int MAX_AGE = 7 * 24 * 60 * 60;
+    private final AuthRateLimitUseCase authRateLimitUseCase;
 
     private final JwtProperties jwtProperties;
 
     @Override
     public AuthResponse login(LoginRequest request, String ip, String userAgent) {
 
+        authRateLimitUseCase.validateLoginRateLimit(request.usernameOrEmail(), ip);
+
         User user = authenticationPort.authenticate(
                 request.usernameOrEmail(),
                 request.password()
         );
 
+        LocalDateTime now = LocalDateTime.now();
+
         if (!"ACTIVE".equals(user.getStatus().getName())) {
             throw new BusinessException("El usuario no se encuentra activo");
         }
-
-        LocalDateTime now = LocalDateTime.now();
 
         Session session = sessionMapper.toDomain(
                 user,
@@ -90,9 +93,8 @@ public class AuthService implements AuthUseCase {
 
         String refreshToken = refreshTokenService.generate(sessionId);
 
-        cookiePort.save(JWT_COOKIE, accessToken,MAX_AGE);
-
-        cookiePort.save(REFRESH_TOKEN_COOKIE,refreshToken,MAX_AGE);
+        cookiePort.save(JWT_COOKIE, accessToken, MAX_AGE);
+        cookiePort.save(REFRESH_TOKEN_COOKIE, refreshToken, MAX_AGE);
 
         TokenResponse tokens = authMapper.toTokenResponse(
                 accessToken,

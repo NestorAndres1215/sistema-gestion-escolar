@@ -1,7 +1,7 @@
 package com.colegio.gestionescolar.shared.security.service;
 
 import com.colegio.gestionescolar.shared.exception.general.UnauthorizedException;
-import com.colegio.gestionescolar.shared.security.jwt.JwtAdapter;
+import com.colegio.gestionescolar.shared.security.adapter.JwtAdapter;
 import com.colegio.gestionescolar.shared.security.port.TokenAuthenticationPort;
 
 import lombok.RequiredArgsConstructor;

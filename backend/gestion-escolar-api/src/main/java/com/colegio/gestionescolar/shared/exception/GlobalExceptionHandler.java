@@ -90,6 +90,16 @@ public class GlobalExceptionHandler {
     }
 
     /**
+     * Maneja errores cuando se supera el límite de solicitudes.
+     * HTTP 429 - Too Many Requests.
+     */
+    @ExceptionHandler(TooManyRequestsException.class)
+    public ResponseEntity<ErrorResponse> handleTooManyRequests(
+            TooManyRequestsException exception) {
+        return buildResponse(exception.getMessage(), HttpStatus.TOO_MANY_REQUESTS);
+    }
+
+    /**
      * Maneja errores cuando un archivo supera el tamaño permitido.
      * HTTP 413 - Payload Too Large.
      */
