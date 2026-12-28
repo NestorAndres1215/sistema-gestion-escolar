@@ -1,0 +1,21 @@
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { CompanyInformationComponent } from './company-information.component';
+
+describe('CompanyInformationComponent', () => {
+  let component: CompanyInformationComponent;
+  let fixture: ComponentFixture<CompanyInformationComponent>;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [CompanyInformationComponent],
+    }).compileComponents();
+
+    fixture = TestBed.createComponent(CompanyInformationComponent);
+    component = fixture.componentInstance;
+    await fixture.whenStable();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});

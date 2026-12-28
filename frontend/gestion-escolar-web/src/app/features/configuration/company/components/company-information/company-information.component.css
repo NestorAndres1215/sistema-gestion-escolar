@@ -1,0 +1,93 @@
+:host {
+  display: block;
+  height: 100%;
+}
+
+.info-card {
+  background: var(--color-bg-card);
+  border: 1.5px solid var(--color-border);
+  border-radius: 16px;
+  padding: 1.75rem;
+  height: 100%;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 1.25rem;
+}
+
+.section-header mat-icon {
+  color: var(--color-texto-primario);
+  font-size: 20px;
+}
+
+.section-header h3 {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-texto-primario);
+  margin: 0;
+}
+
+.field-group {
+  margin-bottom: 0.25rem;
+}
+
+.field-value {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-texto-primario);
+  margin: 0;
+  padding: 10px 14px;
+  background: var(--color-pagina-principal);
+  border-radius: 10px;
+  border: 1px solid var(--color-border);
+  min-height: 42px;
+}
+
+.bio-value {
+  line-height: 1.6;
+  min-height: 80px;
+}
+
+.field-input {
+  width: 100%;
+}
+
+:host ::ng-deep .field-input .mat-mdc-form-field-subscript-wrapper {
+  display: none;
+}
+
+:host ::ng-deep .field-input .mdc-notched-outline__leading,
+:host ::ng-deep .field-input .mdc-notched-outline__notch,
+:host ::ng-deep .field-input .mdc-notched-outline__trailing {
+  border-color: var(--color-border) !important;
+}
+
+:host ::ng-deep .field-input.mat-focused .mdc-notched-outline__leading,
+:host ::ng-deep .field-input.mat-focused .mdc-notched-outline__notch,
+:host ::ng-deep .field-input.mat-focused .mdc-notched-outline__trailing {
+  border-color: var(--color-texto-secundario) !important;
+  border-width: 2px !important;
+}
+
+:host ::ng-deep .field-input input,
+:host ::ng-deep .field-input textarea {
+  font-size: 14px;
+  color: var(--color-texto-primario);
+}
+
+:host ::ng-deep .field-input .mat-mdc-select-value {
+  font-size: 14px;
+  color: var(--color-texto-primario);
+}
+
+:host ::ng-deep .field-input .mdc-text-field__input {
+  font-size: 14px !important;
+  color: var(--color-texto-primario) !important;
+}
+
+:host ::ng-deep .field-input .mat-mdc-select-arrow {
+  color: var(--color-texto-primario) !important;
+}

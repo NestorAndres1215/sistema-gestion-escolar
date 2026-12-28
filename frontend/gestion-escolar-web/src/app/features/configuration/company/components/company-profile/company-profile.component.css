@@ -1,0 +1,132 @@
+:host {
+  display: block;
+  height: 100%;
+}
+
+.profile-card {
+  background: var(--color-pagina-principal);
+  border: 1.5px solid var(--color-border);
+  border-radius: 16px;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  height: 100%;
+}
+
+.logo-img {
+  width: 90px;
+  height: 90px;
+  border-radius: 16px;
+  object-fit: cover;
+  border: 2px solid var(--color-border);
+  box-shadow: 0 4px 16px var(--color-shadow);
+}
+
+.logo-placeholder {
+  width: 90px;
+  height: 90px;
+  border-radius: 16px;
+  background: var(--color-principal);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+  font-weight: 700;
+  box-shadow: 0 4px 16px var(--color-shadow);
+}
+
+.logo-edit-btn {
+  position: absolute;
+  bottom: -6px;
+  right: -6px;
+  width: 30px !important;
+  height: 30px !important;
+  min-width: 30px !important;
+  min-height: 30px !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-principal) !important;
+  color: #fff !important;
+  border-radius: 50% !important;
+}
+
+.logo-edit-btn mat-icon {
+  font-size: 16px;
+  width: 16px;
+  height: 16px;
+  line-height: 16px;
+}
+
+.company-name {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--color-texto-primario);
+  margin: 0 0 6px;
+}
+
+.company-tipo {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-texto-primario);
+  background: rgba(37, 99, 200, 0.1);
+  padding: 3px 12px;
+  border-radius: 20px;
+}
+
+.divider {
+  height: 1px;
+  background: var(--color-border);
+  margin: 1.25rem 0;
+}
+
+.quick-info {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: left;
+}
+
+.quick-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.quick-item mat-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+  color: var(--color-texto-secundario);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.quick-item div {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.quick-label {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-texto-secundario);
+}
+
+.quick-value {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-texto-secundario);
+  word-break: break-all;
+}
+
+.card-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 1.5rem;
+}

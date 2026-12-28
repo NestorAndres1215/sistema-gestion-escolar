@@ -1,0 +1,30 @@
+<div class="container">
+  <app-page-header [icon]="icon" [title]="title" [subtitle]="subtitle"> </app-page-header>
+
+  <div class="page-container">
+    <div class="row g-4">
+      <div class="col-12 col-lg-4">
+        <app-company-profile
+          [company]="company()"
+          [logoPreview]="logoPreview()"
+          [inicial]="inicial()"
+          [editMode]="editMode()"
+          (edit)="toggleEdit()"
+          (cancel)="cancelar()"
+          (save)="guardar()"
+          (logoChange)="onLogoChange($event)"
+        >
+        </app-company-profile>
+      </div>
+
+      <div class="col-12 col-lg-8">
+        <app-company-information
+          [company]="company()"
+          [companyForm]="companyForm"
+          [editMode]="editMode()"
+        >
+        </app-company-information>
+      </div>
+    </div>
+  </div>
+</div>

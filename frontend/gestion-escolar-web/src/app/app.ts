@@ -4,10 +4,12 @@ import { RouterOutlet } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 
 import { Title } from '@angular/platform-browser';
-import { ThemeService } from './core/services/theme.service';
-import { ThemeOption } from './core/models/theme.model';
-import { CompanyService } from './core/modules/companies/services/company.service';
+
+import { ThemeOption } from './features/configuration/theme/models/theme.model';
+
 import { FileService } from './core/services/file.service';
+import { CompanyService } from './features/configuration/company/services/company.service';
+import { ThemeService } from './features/configuration/theme/services/theme.service';
 
 @Component({
   imports: [RouterOutlet],

@@ -1,0 +1,90 @@
+<div class="profile-card">
+  <div class="position-relative d-inline-block mb-3">
+    @if (logoPreview()) {
+      <img [src]="logoPreview()" alt="Logo" class="logo-img" />
+    } @else {
+      <div class="logo-placeholder">{{ inicial() }}</div>
+    }
+
+    @if (editMode()) {
+      <button
+        mat-icon-button
+        class="logo-edit-btn"
+        (click)="logoInput.click()"
+        matTooltip="Cambiar logo"
+      >
+        <mat-icon>photo_camera</mat-icon>
+      </button>
+
+      <input #logoInput type="file" accept="image/*" hidden (change)="logoChange.emit($event)" />
+    }
+  </div>
+
+  <h2 class="company-name">{{ company()?.name }}</h2>
+  <span class="company-tipo">{{ company()?.businessName }}</span>
+
+  <div class="divider"></div>
+
+  <div class="quick-info">
+    <div class="quick-item">
+      <mat-icon>badge</mat-icon>
+      <div>
+        <span class="quick-label">RUC</span>
+        <span class="quick-value">{{ company()?.taxId }}</span>
+      </div>
+    </div>
+
+    <div class="quick-item">
+      <mat-icon>mail</mat-icon>
+      <div>
+        <span class="quick-label">Email</span>
+        <span class="quick-value">{{ company()?.email }}</span>
+      </div>
+    </div>
+
+    <div class="quick-item">
+      <mat-icon>call</mat-icon>
+      <div>
+        <span class="quick-label">Teléfono</span>
+        <span class="quick-value">{{ company()?.phone }}</span>
+      </div>
+    </div>
+
+    <div class="quick-item">
+      <mat-icon>location_on</mat-icon>
+      <div>
+        <span class="quick-label">Ubicación</span>
+        <span class="quick-value"> {{ company()?.city }}, {{ company()?.country }} </span>
+      </div>
+    </div>
+
+    @if (company()?.website) {
+      <div class="quick-item">
+        <mat-icon>language</mat-icon>
+        <div>
+          <span class="quick-label">Sitio web</span>
+          <span class="quick-value">{{ company()?.website }}</span>
+        </div>
+      </div>
+    }
+  </div>
+
+  @if (!editMode()) {
+    <div class="mt-4">
+      <app-button label="Editar compañía" icon="edit" variant="primary" (clicked)="edit.emit()">
+      </app-button>
+    </div>
+  } @else {
+    <div class="row gx-2 mt-4">
+      <div class="col-12 col-md-6">
+        <app-button label="Cancelar" icon="close" variant="secondary" (clicked)="cancel.emit()">
+        </app-button>
+      </div>
+
+      <div class="col-12 col-md-6">
+        <app-button label="Guardar" icon="save" variant="primary" (clicked)="save.emit()">
+        </app-button>
+      </div>
+    </div>
+  }
+</div>

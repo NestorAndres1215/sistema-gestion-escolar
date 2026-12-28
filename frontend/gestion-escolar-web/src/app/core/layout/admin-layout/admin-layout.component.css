@@ -1,0 +1,80 @@
+
+:host {
+  display: block;
+  height: 100%;
+  min-height: 0;
+}
+
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  inset: 0;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  font-family: var(--letra-principal);
+}
+
+/* Toolbar */
+.app-shell__toolbar {
+  flex: 0 0 auto;
+  z-index: 2;
+}
+
+/* Cuerpo */
+.app-shell__body {
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+}
+
+/* Sidebar */
+.app-shell__sidenav {
+  width: 400px;
+  background: var(--color-pagina-principal);
+  border-right: 1px solid var(--color-border);
+  box-shadow: 4px 0 20px var(--color-shadow);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Contenido */
+.app-shell__content {
+  background: var(--color-pagina-principal);
+  min-height: 0;
+  min-width: 0;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .app-shell__sidenav {
+    width: 320px;
+  }
+}
+
+@media (max-width: 1023.98px) {
+  .app-shell__sidenav {
+    width: 280px;
+  }
+}
+
+@media (max-width: 768px) {
+  .app-shell__sidenav {
+    width: 85vw;
+    max-width: 320px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .app-shell__sidenav {
+    width: 85vw;
+    max-width: 280px;
+  }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .app-shell__toolbar {
+    min-height: 48px;
+  }
+}

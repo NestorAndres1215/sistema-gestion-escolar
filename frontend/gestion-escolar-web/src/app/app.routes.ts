@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
-import { roleGuard } from './core/auth/guards/role.guard';
-import { ROLES } from './core/auth/constants/roles';
+import { roleGuard } from './core/guards/role.guard';
+import { ROLES } from './core/constants/roles';
 
 export const routes: Routes = [
   {
@@ -20,7 +20,10 @@ export const routes: Routes = [
 
   {
     path: '',
-    loadComponent: () => import('./core/layout/layout').then((m) => m.Layout),
+    loadComponent: () =>
+      import('./core/layout/admin-layout/admin-layout.component').then(
+        (m) => m.AdminLayoutComponent,
+      ),
 
     children: [
       {
@@ -32,7 +35,9 @@ export const routes: Routes = [
       {
         path: 'configuracion',
         loadChildren: () =>
-          import('./features/config/configuration.routes').then((m) => m.CONFIGURATION_ROUTES),
+          import('./features/configuration/configuration.routes').then(
+            (m) => m.CONFIGURATION_ROUTES,
+          ),
       },
     ],
   },

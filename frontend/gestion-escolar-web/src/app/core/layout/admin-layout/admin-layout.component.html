@@ -1,0 +1,34 @@
+<div class="app-shell">
+  <app-admin-toolbar
+    class="app-shell__toolbar"
+    [nameSchool]="nameSchool()"
+    [username]="username()"
+    [userRoleName]="userRoleName()"
+    [isAdmin]="isAdmin()"
+    [user]="user()"
+    [sidenavOpened]="sidenav.opened"
+    (toggleSidenav)="sidenav.toggle()"
+  >
+  </app-admin-toolbar>
+
+  <mat-sidenav-container class="app-shell__body" [hasBackdrop]="isMobile()">
+    <mat-sidenav
+      #sidenav
+      [mode]="isMobile() ? 'over' : 'side'"
+      [opened]="!isMobile()"
+      class="app-shell__sidenav"
+    >
+      <app-admin-sidebar
+        [mainMenus]="mainMenus()"
+        [footerText]="footerText()"
+        [isMobile]="isMobile()"
+        [sidenavRef]="sidenav"
+      >
+      </app-admin-sidebar>
+    </mat-sidenav>
+
+    <mat-sidenav-content class="app-shell__content">
+      <router-outlet></router-outlet>
+    </mat-sidenav-content>
+  </mat-sidenav-container>
+</div>
