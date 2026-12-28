@@ -1,4 +1,4 @@
-import { RoleMenuResponse } from './role-menu-response';
+import { RoleMenuResponse } from './role-menu-response.model';
 
 export interface MenuResponse {
   id: number;

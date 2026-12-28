@@ -2,7 +2,7 @@ import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { AuthService } from '../../../core/auth/service/auth.service';
 import { Router } from '@angular/router';
-import { LoginRequest } from '../../../core/auth/models/login-response';
+import { LoginRequest } from '../../../core/auth/models/login.model';
 import { firstValueFrom } from 'rxjs';
 import { ROLES } from '../../../core/auth/constants/roles';
 import { CommonModule } from '@angular/common';

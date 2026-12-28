@@ -2,8 +2,8 @@ import { HttpClient } from '@angular/common/http';
 import { Service, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 import { environment } from '../../../../../environments/environment';
-import { CompanyResponse } from '../models/company-response';
-import { CompanyRequest } from '../models/company-request';
+import { CompanyResponse } from '../models/company-response.model';
+import { CompanyRequest } from '../models/company-request.model';
 
 @Service()
 export class CompanyService {

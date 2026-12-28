@@ -1,6 +1,6 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Service } from '@angular/core';
-import { ErrorResponse } from '../models/error-response';
+import { ErrorResponse } from '../models/error-response.model';
 
 @Service()
 export class HttpErrorService {

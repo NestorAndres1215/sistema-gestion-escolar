@@ -2,9 +2,9 @@ import { HttpClient } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
 import { catchError, Observable, of, shareReplay, Subject, tap } from 'rxjs';
 import { environment } from '../../../../environments/environment';
-import { LoginRequest } from '../models/login-response';
-import { TokenResponse } from '../models/token-response';
-import { UserResponse } from '../../modules/users/models/user-response';
+import { LoginRequest } from '../models/login.model';
+import { TokenResponse } from '../models/token.model';
+import { UserResponse } from '../../modules/users/models/user-response.model';
 import { AuthResponse } from '../models/auth-response';
 
 @Service()
@@ -71,9 +71,15 @@ export class AuthService {
     this.currentUser$ = null;
   }
 
-  logout(sessionId: number): Observable<void> {
+  logout(): Observable<void> {
     return this.http
-      .post<void>(`${this.backendUrl}/auth/logout/${sessionId}`, {}, { withCredentials: true })
+      .post<void>(
+        `${this.backendUrl}/auth/logout`,
+        {},
+        {
+          withCredentials: true,
+        },
+      )
       .pipe(
         tap(() => {
           this.clearSession();

@@ -17,8 +17,8 @@ import { Sidebar } from './sidebar/sidebar';
 import { AuthService } from '../auth/service/auth.service';
 import { ROLES } from '../auth/constants/roles';
 import { MenuService } from '../modules/menu/services/menu.service';
-import { MenuResponse } from '../modules/menu/models/menu-response';
-import { MenuItem } from '../modules/menu/models/menu-item';
+import { MenuResponse } from '../modules/menu/models/menu-response.model';
+import { MenuItem } from '../modules/menu/models/menu-item.model';
 import { CompanyService } from '../modules/companies/services/company.service';
 
 @Component({

@@ -15,8 +15,8 @@ import { PageHeader } from '../../../shared/ui/page-header/page-header';
 import { FileService } from '../../../core/services/file.service';
 import { HttpErrorService } from '../../../core/services/http-error.service';
 import { CompanyService } from '../../../core/modules/companies/services/company.service';
-import { CompanyResponse } from '../../../core/modules/companies/models/company-response';
-import { CompanyRequest } from '../../../core/modules/companies/models/company-request';
+import { CompanyResponse } from '../../../core/modules/companies/models/company-response.model';
+import { CompanyRequest } from '../../../core/modules/companies/models/company-request.model';
 
 @Component({
   imports: [

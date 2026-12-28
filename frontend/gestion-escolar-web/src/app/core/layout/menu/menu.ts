@@ -5,6 +5,7 @@ import { firstValueFrom } from 'rxjs';
 import { MatMenu, MatMenuModule } from '@angular/material/menu';
 import { AuthService } from '../../auth/service/auth.service';
 import { MatDividerModule } from '@angular/material/divider';
+import { SessionService } from '../../auth/service/session.service';
 
 @Component({
   selector: 'app-menu',
@@ -70,7 +71,7 @@ export class Menu {
   }
 
   async logout(): Promise<void> {
-    //  await firstValueFrom(this.authService.logout());
+    await firstValueFrom(this.authService.logout());
     this.router.navigate(['/auth/login']);
   }
 }
