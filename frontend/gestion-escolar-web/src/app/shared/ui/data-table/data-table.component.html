@@ -1,0 +1,180 @@
+<div class="table-responsive table-container">
+  <table class="app-table">
+    <thead>
+      <tr>
+        @if (selectable()) {
+          <th class="checkbox-col">
+            <mat-checkbox
+              [checked]="allSelected()"
+              [indeterminate]="someSelected()"
+              (click)="toggleAll($event)"
+            >
+            </mat-checkbox>
+          </th>
+        }
+
+        @for (col of columns(); track col.key) {
+          <th [class.sortable]="col.sortable" [style.width]="col.width ?? null">
+            <span class="th-content"> {{ col.label }} </span>
+          </th>
+        }
+
+        @if (hasActionsColumn()) {
+          <th class="actions-col">Acciones</th>
+        }
+      </tr>
+    </thead>
+    <tbody>
+      @if (data().length === 0) {
+        <tr>
+          <td class="state-cell" [attr.colspan]="colspanTotal()">
+            <mat-icon class="empty-icon"> inbox </mat-icon>
+            <span> {{ emptyMessage() }} </span>
+          </td>
+        </tr>
+      } @else {
+        @for (row of data(); track trackByFn($index, row)) {
+          <tr (click)="onRowClick(row)" [class.row-selected]="isRowSelected(row)">
+            @if (selectable()) {
+              <td class="checkbox-col" (click)="$event.stopPropagation()">
+                <mat-checkbox [checked]="isRowSelected(row)" (click)="toggleRow(row, $event)">
+                </mat-checkbox>
+              </td>
+            }
+
+            @for (col of columns(); track col.key) {
+              <td>
+                @if (cellTemplate) {
+                  <ng-container
+                    *ngTemplateOutlet="
+                      cellTemplate;
+                      context: {
+                        $implicit: row,
+                        column: col.key,
+                        value: row[col.key],
+                      }
+                    "
+                  >
+                  </ng-container>
+                } @else {
+                  {{ row[col.key] }}
+                }
+              </td>
+            }
+
+            @if (hasActionsColumn()) {
+              <td class="actions-col" (click)="$event.stopPropagation()">
+                @if (actionsTemplate) {
+                  <ng-container
+                    *ngTemplateOutlet="
+                      actionsTemplate;
+                      context: {
+                        $implicit: row,
+                      }
+                    "
+                  >
+                  </ng-container>
+                } @else {
+                  <div class="default-actions">
+                    <!-- Ver detalle -->
+                    @if (hasAction('detail')) {
+                      <button
+                        mat-icon-button
+                        class="action-btn detail-action"
+                        [matTooltip]="detailTooltip()"
+                        (click)="onDetail(row, $event)"
+                      >
+                        <mat-icon>visibility</mat-icon>
+                      </button>
+                    }
+
+                    <!-- Editar -->
+                    @if (hasAction('edit')) {
+                      <button
+                        mat-icon-button
+                        class="action-btn edit-action"
+                        [matTooltip]="editTooltip()"
+                        (click)="onEdit(row, $event)"
+                      >
+                        <mat-icon>edit</mat-icon>
+                      </button>
+                    }
+
+                    <!-- Activar -->
+                    @if (hasAction('activate')) {
+                      <button
+                        mat-icon-button
+                        class="action-btn activate-action"
+                        [matTooltip]="activateTooltip()"
+                        (click)="onActivate(row, $event)"
+                      >
+                        <mat-icon>check_circle</mat-icon>
+                      </button>
+                    }
+
+                    <!-- Desactivar -->
+                    @if (hasAction('deactivate')) {
+                      <button
+                        mat-icon-button
+                        class="action-btn deactivate-action"
+                        [matTooltip]="deactivateTooltip()"
+                        (click)="onDeactivate(row, $event)"
+                      >
+                        <mat-icon>block</mat-icon>
+                      </button>
+                    }
+
+                    <!-- Bloquear -->
+                    @if (hasAction('blocked')) {
+                      <button
+                        mat-icon-button
+                        class="action-btn blocked-action"
+                        [matTooltip]="blockedTooltip()"
+                        (click)="onBlocked(row, $event)"
+                      >
+                        <mat-icon>lock_person</mat-icon>
+                      </button>
+                    }
+
+                    <!-- Eliminar -->
+                    @if (hasAction('delete')) {
+                      <button
+                        mat-icon-button
+                        class="action-btn delete-action"
+                        [matTooltip]="deleteTooltip()"
+                        (click)="onDelete(row, $event)"
+                      >
+                        <mat-icon>delete</mat-icon>
+                      </button>
+                    }
+                    @if (hasAction('download')) {
+                      <button
+                        mat-icon-button
+                        class="action-btn download-action"
+                        [matTooltip]="downloadTooltip()"
+                        (click)="onDownload(row, $event)"
+                      >
+                        <mat-icon>download</mat-icon>
+                      </button>
+                    }
+                    <!-- Imprimir -->
+                    @if (hasAction('print')) {
+                      <button
+                        mat-icon-button
+                        class="action-btn print-action"
+                        [matTooltip]="printTooltip()"
+                        (click)="onPrint(row, $event)"
+                      >
+                        <mat-icon>print</mat-icon>
+                      </button>
+                    }
+                  </div>
+                }
+              </td>
+            }
+          </tr>
+        }
+      }
+    </tbody>
+  </table>
+</div>

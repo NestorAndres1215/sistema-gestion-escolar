@@ -8,4 +8,9 @@ export const ADMIN_ROUTES: Routes = [
         (m) => m.AdminDashboardComponent,
       ),
   },
+
+  {
+    path: 'usuarios',
+    loadChildren: () => import('./users/user.routes').then((m) => m.USERS_ROUTES),
+  },
 ];

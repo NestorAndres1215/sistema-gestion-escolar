@@ -1,4 +1,4 @@
-import { UserResponse } from '../../../core/modules/users/models/user-response.model';
+import { UserResponse } from '../../admin/users/models/user-response.model';
 import { TokenResponse } from './token.model';
 
 export interface AuthResponse {

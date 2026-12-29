@@ -4,7 +4,7 @@ import { catchError, Observable, of, shareReplay, Subject, tap } from 'rxjs';
 import { environment } from '../../../../environments/environment';
 import { LoginRequest } from '../models/login.model';
 import { TokenResponse } from '../models/token.model';
-import { UserResponse } from '../../../core/modules/users/models/user-response.model';
+import { UserResponse } from '../../admin/users/models/user-response.model';
 import { AuthResponse } from '../models/auth-response';
 
 @Service()

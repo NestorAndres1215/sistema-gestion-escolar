@@ -2,8 +2,8 @@ import { inject, Injectable, Service } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
-import { UserResponse } from '../models/user-response.model';
-import { PasswordRequest } from '../models/password-request.model';
+import { UserResponse } from '../../../../features/admin/users/models/user-response.model';
+import { PasswordRequest } from '../../../../features/auth/models/password-request.model';
 import { environment } from '../../../../../environments/environment';
 
 @Service()

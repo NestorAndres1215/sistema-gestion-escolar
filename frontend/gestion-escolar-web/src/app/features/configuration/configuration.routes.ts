@@ -11,4 +11,9 @@ export const CONFIGURATION_ROUTES: Routes = [
     loadComponent: () =>
       import('./company/pages/company/company.component').then((m) => m.CompanyComponent),
   },
+  {
+    path: 'ayuda',
+    loadComponent: () =>
+      import('./help-pages/pages/help-page/help-page.component').then((m) => m.HelpPageComponent),
+  },
 ];
