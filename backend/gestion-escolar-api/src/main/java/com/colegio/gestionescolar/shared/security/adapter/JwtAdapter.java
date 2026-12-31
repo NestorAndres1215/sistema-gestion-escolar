@@ -111,4 +111,9 @@ public class JwtAdapter implements TokenProviderPort {
                 .parseSignedClaims(token)
                 .getPayload();
     }
+
+    @Override
+    public Long extractSessionId(String token) {
+        return extractClaim(token, claims -> claims.get("sid", Long.class));
+    }
 }

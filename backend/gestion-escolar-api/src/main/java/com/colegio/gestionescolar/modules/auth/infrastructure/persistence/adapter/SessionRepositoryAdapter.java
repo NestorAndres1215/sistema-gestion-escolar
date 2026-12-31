@@ -1,6 +1,6 @@
 package com.colegio.gestionescolar.modules.auth.infrastructure.persistence.adapter;
 
-import com.colegio.gestionescolar.modules.auth.domain.enums.StateEnum;
+import com.colegio.gestionescolar.shared.enums.StateEnum;
 import com.colegio.gestionescolar.modules.auth.domain.model.Session;
 import com.colegio.gestionescolar.modules.auth.domain.port.repository.SessionRepositoryPort;
 import com.colegio.gestionescolar.modules.auth.infrastructure.persistence.entity.SessionEntity;
@@ -52,5 +52,13 @@ public class SessionRepositoryAdapter implements SessionRepositoryPort {
         SessionEntity entity = sessionPersistenceMapper.toEntity(session);
         SessionEntity saved = jpaSessionRepository.save(entity);
         return sessionPersistenceMapper.toDomain(saved);
+    }
+
+    @Override
+    public List<Session> findByUsername(String username) {
+        return jpaSessionRepository.findByUserUsername(username)
+                .stream()
+                .map(sessionPersistenceMapper::toDomain)
+                .toList();
     }
 }

@@ -1,7 +1,7 @@
 
 package com.colegio.gestionescolar.modules.auth.infrastructure.persistence.repository;
 
-import com.colegio.gestionescolar.modules.auth.domain.enums.StateEnum;
+import com.colegio.gestionescolar.shared.enums.StateEnum;
 import com.colegio.gestionescolar.modules.auth.infrastructure.persistence.entity.SessionEntity;
 import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -51,4 +51,12 @@ public interface JpaSessionRepository extends JpaRepository<SessionEntity, Long>
             Long userId,
             StateEnum status
     );
+
+    @EntityGraph(attributePaths = {
+            "user",
+            "user.status",
+            "user.roles",
+            "user.roles.permissions"
+    })
+    List<SessionEntity> findByUserUsername(String username);
 }

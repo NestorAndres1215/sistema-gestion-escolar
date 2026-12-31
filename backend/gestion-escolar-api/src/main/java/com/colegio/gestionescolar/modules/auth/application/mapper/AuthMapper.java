@@ -4,6 +4,7 @@ import com.colegio.gestionescolar.modules.auth.application.dto.response.AuthResp
 import com.colegio.gestionescolar.modules.auth.application.dto.response.TokenResponse;
 import com.colegio.gestionescolar.modules.auth.domain.model.Permission;
 import com.colegio.gestionescolar.modules.auth.domain.model.User;
+import com.colegio.gestionescolar.shared.enums.StatusEnum;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
@@ -38,7 +39,7 @@ public class AuthMapper {
     public List<String> toRoles(User user) {
         return user.getRoles()
                 .stream()
-                .filter(role -> Boolean.TRUE.equals(role.getActive()))
+                .filter(role -> role.getStatus() == StatusEnum.ACTIVE)
                 .flatMap(role -> role.getPermissions().stream())
                 .map(Permission::getName)
                 .distinct()

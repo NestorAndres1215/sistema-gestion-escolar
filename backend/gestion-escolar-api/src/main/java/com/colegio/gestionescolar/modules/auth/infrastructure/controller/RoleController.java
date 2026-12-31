@@ -3,6 +3,7 @@ package com.colegio.gestionescolar.modules.auth.infrastructure.controller;
 import com.colegio.gestionescolar.modules.auth.application.dto.request.RoleRequest;
 import com.colegio.gestionescolar.modules.auth.application.dto.response.RoleResponse;
 import com.colegio.gestionescolar.modules.auth.domain.port.usecase.RoleUseCase;
+import com.colegio.gestionescolar.shared.enums.StatusEnum;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -52,9 +53,9 @@ public class RoleController {
     @PatchMapping("/{id}/status")
     public ResponseEntity<Void> changeStatus(
             @PathVariable Long id,
-            @RequestParam Boolean active) {
+            @RequestParam StatusEnum status) {
 
-        roleUseCase.changeStatus(id, active);
+        roleUseCase.changeStatus(id, status);
 
         return ResponseEntity.noContent().build();
     }

@@ -13,4 +13,5 @@ public interface SessionUseCase {
     void revoke(Long sessionId, Long userId);
 
     void revokeAll(Long userId);
+    List<SessionResponse> findByUsername(String username);
 }

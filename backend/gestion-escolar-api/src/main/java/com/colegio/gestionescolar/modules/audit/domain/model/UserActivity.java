@@ -1,6 +1,6 @@
 package com.colegio.gestionescolar.modules.audit.domain.model;
 
-import com.colegio.gestionescolar.modules.auth.domain.enums.StateEnum;
+import com.colegio.gestionescolar.shared.enums.StateEnum;
 import com.colegio.gestionescolar.modules.auth.infrastructure.persistence.entity.UserEntity;
 
 import lombok.AllArgsConstructor;

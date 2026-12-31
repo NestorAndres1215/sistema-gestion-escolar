@@ -2,7 +2,7 @@ package com.colegio.gestionescolar.modules.audit.domain.port.usecase;
 
 import com.colegio.gestionescolar.modules.audit.application.dto.request.UserActivityRequest;
 import com.colegio.gestionescolar.modules.audit.application.dto.response.UserActivityResponse;
-import com.colegio.gestionescolar.modules.auth.domain.enums.StateEnum;
+import com.colegio.gestionescolar.shared.enums.StateEnum;
 import org.springframework.data.domain.Page;
 
 import java.time.LocalDateTime;

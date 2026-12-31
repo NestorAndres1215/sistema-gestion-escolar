@@ -13,30 +13,26 @@ public class EmailAdapter implements EmailPort {
 
     private final EmailTemplateService emailTemplateService;
 
-    private static final String WELCOME_TEMPLATE = "emails/welcome";
-    private static final String VERIFICATION_CODE_TEMPLATE = "emails/verification-code";
-
-    private static final String ROLE_STUDENT = "estudiante";
-    private static final String ROLE_TEACHER = "profesor";
-
-    private static final int VERIFICATION_CODE_EXPIRATION_MINUTES = 5;
-
     @Override
     public void sendWelcomeEmail(String to, String name, String lastName) {
-        sendWelcomeEmail(to, name, lastName, ROLE_STUDENT);
+        sendWelcomeEmail(to, name, lastName, "estudiante");
     }
 
     @Override
     public void sendWelcomeEmail(String to, String name, String lastName, String role) {
 
-        String normalizedRole = normalizeRole(role);
+        String subject = switch (role.toLowerCase()) {
+            case "profesor" -> "¡Bienvenido profesor a nuestra plataforma!";
+            case "estudiante" -> "¡Bienvenido estudiante a nuestra plataforma!";
+            default -> throw new IllegalArgumentException("El rol indicado no es válido");
+        };
 
         emailTemplateService.sendHtmlEmail(
                 to,
-                buildWelcomeSubject(normalizedRole),
-                WELCOME_TEMPLATE,
+                subject,
+                "emails/welcome",
                 Map.of(
-                        "role", normalizedRole,
+                        "role", role,
                         "name", name,
                         "lastName", lastName
                 )
@@ -49,22 +45,12 @@ public class EmailAdapter implements EmailPort {
         emailTemplateService.sendHtmlEmail(
                 to,
                 "Tu código de verificación",
-                VERIFICATION_CODE_TEMPLATE,
+                "emails/verification-code",
                 Map.of(
                         "name", username,
                         "code", code,
-                        "expirationMinutes", VERIFICATION_CODE_EXPIRATION_MINUTES
+                        "expirationMinutes", 5
                 )
         );
-    }
-
-    private String normalizeRole(String role) {
-        return ROLE_TEACHER.equalsIgnoreCase(role) ? ROLE_TEACHER : ROLE_STUDENT;
-    }
-
-    private String buildWelcomeSubject(String role) {
-        return ROLE_TEACHER.equals(role)
-                ? "¡Bienvenido profesor a nuestra plataforma!"
-                : "¡Bienvenido estudiante a nuestra plataforma!";
     }
 }

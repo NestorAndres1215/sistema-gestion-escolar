@@ -20,7 +20,7 @@ public class RoleMapper {
                 role.getId(),
                 role.getName(),
                 role.getDescription(),
-                role.getActive(),
+                role.getStatus(),
                 role.getPermissions()
                         .stream()
                         .map(Permission::getName)

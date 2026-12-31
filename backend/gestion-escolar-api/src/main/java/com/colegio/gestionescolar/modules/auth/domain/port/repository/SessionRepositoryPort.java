@@ -1,6 +1,6 @@
 package com.colegio.gestionescolar.modules.auth.domain.port.repository;
 
-import com.colegio.gestionescolar.modules.auth.domain.enums.StateEnum;
+import com.colegio.gestionescolar.shared.enums.StateEnum;
 import com.colegio.gestionescolar.modules.auth.domain.model.Session;
 import java.util.List;
 import java.util.Optional;
@@ -21,4 +21,6 @@ public interface SessionRepositoryPort {
     );
 
     Session save (Session session);
+
+    List<Session> findByUsername(String username);
 }

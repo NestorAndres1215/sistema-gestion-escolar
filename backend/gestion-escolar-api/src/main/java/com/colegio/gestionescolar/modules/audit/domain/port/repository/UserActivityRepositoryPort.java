@@ -1,7 +1,7 @@
 package com.colegio.gestionescolar.modules.audit.domain.port.repository;
 
 import com.colegio.gestionescolar.modules.audit.domain.model.UserActivity;
-import com.colegio.gestionescolar.modules.auth.domain.enums.StateEnum;
+import com.colegio.gestionescolar.shared.enums.StateEnum;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 

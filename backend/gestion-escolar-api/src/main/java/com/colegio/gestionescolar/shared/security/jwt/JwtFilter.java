@@ -2,7 +2,7 @@
 package com.colegio.gestionescolar.shared.security.jwt;
 
 import com.colegio.gestionescolar.modules.auth.domain.port.repository.SessionRepositoryPort;
-import com.colegio.gestionescolar.modules.auth.domain.enums.StateEnum;
+import com.colegio.gestionescolar.shared.enums.StateEnum;
 import com.colegio.gestionescolar.modules.auth.domain.model.Session;
 import com.colegio.gestionescolar.shared.http.port.CookiePort;
 import com.colegio.gestionescolar.shared.security.adapter.JwtAdapter;

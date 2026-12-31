@@ -8,7 +8,7 @@ import com.colegio.gestionescolar.modules.auth.application.dto.response.UserResp
 import com.colegio.gestionescolar.modules.auth.application.mapper.AuthMapper;
 import com.colegio.gestionescolar.modules.auth.application.mapper.SessionMapper;
 import com.colegio.gestionescolar.modules.auth.application.mapper.UserMapper;
-import com.colegio.gestionescolar.modules.auth.domain.enums.StateEnum;
+import com.colegio.gestionescolar.shared.enums.StateEnum;
 import com.colegio.gestionescolar.modules.auth.domain.model.Session;
 import com.colegio.gestionescolar.modules.auth.domain.model.User;
 import com.colegio.gestionescolar.modules.auth.domain.port.repository.SessionRepositoryPort;
@@ -22,6 +22,7 @@ import com.colegio.gestionescolar.shared.security.config.JwtProperties;
 import com.colegio.gestionescolar.shared.security.port.*;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import java.time.LocalDateTime;
 import java.util.List;
@@ -174,7 +175,9 @@ public class AuthService implements AuthUseCase {
 
 
     @Override
-    public void logout(Long sessionId) {
+    public void logout(String token) {
+
+        Long sessionId = tokenProviderPort.extractSessionId(token);
 
         Session session = findSessionById(sessionId);
 

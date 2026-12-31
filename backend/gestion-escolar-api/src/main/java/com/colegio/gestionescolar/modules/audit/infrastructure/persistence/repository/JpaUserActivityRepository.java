@@ -1,7 +1,7 @@
 package com.colegio.gestionescolar.modules.audit.infrastructure.persistence.repository;
 
 import com.colegio.gestionescolar.modules.audit.infrastructure.persistence.entity.UserActivityEntity;
-import com.colegio.gestionescolar.modules.auth.domain.enums.StateEnum;
+import com.colegio.gestionescolar.shared.enums.StateEnum;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;

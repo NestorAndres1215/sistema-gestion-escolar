@@ -52,4 +52,13 @@ public class SessionController {
 
         return ResponseEntity.noContent().build();
     }
+
+    @GetMapping("/username/{username}")
+    public ResponseEntity<List<SessionResponse>> findByUsername(
+            @PathVariable String username) {
+
+        return ResponseEntity.ok(
+                sessionUseCase.findByUsername(username)
+        );
+    }
 }

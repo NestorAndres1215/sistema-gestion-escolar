@@ -5,6 +5,7 @@ import com.colegio.gestionescolar.modules.auth.domain.port.repository.RoleReposi
 import com.colegio.gestionescolar.modules.auth.infrastructure.persistence.entity.RoleEntity;
 import com.colegio.gestionescolar.modules.auth.infrastructure.persistence.mapper.RolePersistenceMapper;
 import com.colegio.gestionescolar.modules.auth.infrastructure.persistence.repository.JpaRoleRepository;
+import com.colegio.gestionescolar.shared.enums.StatusEnum;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
@@ -45,7 +46,7 @@ public class RoleRepositoryAdapter implements RoleRepositoryPort {
 
     @Override
     public List<Role> findByActiveTrue() {
-        return jpaRoleRepository.findByActiveTrue()
+        return jpaRoleRepository.findByStatus(StatusEnum.ACTIVE)
                 .stream()
                 .map(rolePersistenceMapper::toDomain)
                 .toList();

@@ -3,7 +3,7 @@ package com.colegio.gestionescolar.modules.auth.application.service;
 
 import com.colegio.gestionescolar.modules.auth.application.dto.response.SessionResponse;
 import com.colegio.gestionescolar.modules.auth.application.mapper.SessionMapper;
-import com.colegio.gestionescolar.modules.auth.domain.enums.StateEnum;
+import com.colegio.gestionescolar.shared.enums.StateEnum;
 import com.colegio.gestionescolar.modules.auth.domain.model.Session;
 import com.colegio.gestionescolar.modules.auth.domain.port.repository.SessionRepositoryPort;
 import com.colegio.gestionescolar.modules.auth.domain.port.usecase.SessionUseCase;
@@ -140,5 +140,13 @@ public class SessionService implements SessionUseCase {
     private void invalidateSessionCache(Long sessionId, Long userId) {
         redisPort.delete(CACHE_SESSIONS_BY_USER + userId);
         redisPort.delete(CACHE_SESSION_BY_ID + userId + ":" + sessionId);
+    }
+
+    @Override
+    public List<SessionResponse> findByUsername(String username) {
+        return sessionRepositoryPort.findByUsername(username)
+                .stream()
+                .map(sessionMapper::toResponse)
+                .toList();
     }
 }

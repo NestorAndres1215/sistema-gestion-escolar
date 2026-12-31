@@ -1,4 +1,6 @@
 package com.colegio.gestionescolar.shared.enums;
 
-public class StatusEnum {
+public enum StatusEnum {
+    ACTIVE,
+    INACTIVE
 }

@@ -24,7 +24,7 @@ public class RolePersistenceMapper {
                 .id(entity.getId())
                 .name(entity.getName())
                 .description(entity.getDescription())
-                .active(entity.getActive())
+                .status(entity.getStatus())
                 .permissions(entity.getPermissions() != null
                         ? entity.getPermissions().stream()
                         .map(permissionPersistenceMapper::toDomain)
@@ -42,7 +42,7 @@ public class RolePersistenceMapper {
                 .id(domain.getId())
                 .name(domain.getName())
                 .description(domain.getDescription())
-                .active(domain.getActive())
+                .status(domain.getStatus())
                 .permissions(domain.getPermissions() != null
                         ? domain.getPermissions().stream()
                         .map(permissionPersistenceMapper::toEntity)

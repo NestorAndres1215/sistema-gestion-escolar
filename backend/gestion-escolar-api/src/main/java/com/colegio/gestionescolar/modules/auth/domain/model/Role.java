@@ -1,5 +1,6 @@
 package com.colegio.gestionescolar.modules.auth.domain.model;
 
+import com.colegio.gestionescolar.shared.enums.StatusEnum;
 import lombok.*;
 
 import java.util.HashSet;
@@ -19,7 +20,7 @@ public class Role {
     private String description;
 
     @Builder.Default
-    private Boolean active = true;
+    private StatusEnum status = StatusEnum.ACTIVE;
 
     @Builder.Default
     private Set<User> users = new HashSet<>();

@@ -10,6 +10,7 @@ import com.colegio.gestionescolar.modules.auth.domain.port.repository.Permission
 import com.colegio.gestionescolar.modules.auth.domain.port.repository.RoleRepositoryPort;
 import com.colegio.gestionescolar.modules.auth.domain.port.usecase.RoleUseCase;
 import com.colegio.gestionescolar.shared.cache.port.RedisPort;
+import com.colegio.gestionescolar.shared.enums.StatusEnum;
 import com.colegio.gestionescolar.shared.exception.general.ResourceAlreadyExistsException;
 import com.colegio.gestionescolar.shared.exception.general.ResourceNotFoundException;
 import jakarta.transaction.Transactional;
@@ -124,11 +125,11 @@ public class RoleService implements RoleUseCase {
     }
 
     @Override
-    public void changeStatus(Long id, Boolean active) {
+    public void changeStatus(Long id, StatusEnum active) {
 
         Role role = getRoleById(id);
 
-        role.setActive(active);
+        role.setStatus(active);
 
         roleRepositoryPort.save(role);
 

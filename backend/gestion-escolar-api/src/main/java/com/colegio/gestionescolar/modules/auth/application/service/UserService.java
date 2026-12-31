@@ -14,13 +14,17 @@ import com.colegio.gestionescolar.modules.auth.domain.port.repository.UserReposi
 import com.colegio.gestionescolar.modules.auth.domain.port.repository.UserStatusRepositoryPort;
 import com.colegio.gestionescolar.modules.auth.domain.port.usecase.UserUseCase;
 import com.colegio.gestionescolar.shared.cache.port.RedisPort;
+import com.colegio.gestionescolar.shared.enums.StatusEnum;
 import com.colegio.gestionescolar.shared.exception.general.ResourceNotFoundException;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.time.Duration;
+import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -39,6 +43,32 @@ public class UserService implements UserUseCase {
 
     private static final String CACHE_USER_BY_ID = "cache:users:id:";
     private static final String CACHE_USER_BY_EMAIL = "cache:users:email:";
+
+    @Override
+    public Page<UserResponse> getByStatus(String status, String search, Pageable pageable) {
+
+        return userRepositoryPort
+                .getByStatus(status, search,pageable)
+                .map(userMapper::toResponse);
+    }
+
+
+    @Override
+    public List<UserResponse> search(String search) {
+
+        List<User> users;
+
+        if (search == null || search.isBlank()) {
+            users = userRepositoryPort.findRandom(5);
+            System.out.println(users);
+        } else {
+            users = userRepositoryPort.search(search.trim(), 5);
+        }
+
+        return users.stream()
+                .map(userMapper::toResponse)
+                .toList();
+    }
 
     @Override
     @Transactional

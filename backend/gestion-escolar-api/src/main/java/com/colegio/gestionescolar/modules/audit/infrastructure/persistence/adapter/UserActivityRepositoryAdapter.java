@@ -5,7 +5,7 @@ import com.colegio.gestionescolar.modules.audit.domain.port.repository.UserActiv
 import com.colegio.gestionescolar.modules.audit.infrastructure.persistence.entity.UserActivityEntity;
 import com.colegio.gestionescolar.modules.audit.infrastructure.persistence.mapper.UserActivityPersistenceMapper;
 import com.colegio.gestionescolar.modules.audit.infrastructure.persistence.repository.JpaUserActivityRepository;
-import com.colegio.gestionescolar.modules.auth.domain.enums.StateEnum;
+import com.colegio.gestionescolar.shared.enums.StateEnum;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;

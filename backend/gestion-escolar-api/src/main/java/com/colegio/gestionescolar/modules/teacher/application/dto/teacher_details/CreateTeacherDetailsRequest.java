@@ -1,22 +1,11 @@
-package com.colegio.gestionescolar.modules.teacher.application.dto.teacher;
+package com.colegio.gestionescolar.modules.teacher.application.dto.teacher_details;
 
 import java.time.LocalDate;
 
 public record CreateTeacherDetailsRequest(
-
-        String specialty,
-
-        String academicDegree,
-
-        String professionalLicenseNumber,
-
         String university,
-
         LocalDate graduationDate,
-
         Integer yearsOfExperience,
-
         String notes
-
 ) {
 }

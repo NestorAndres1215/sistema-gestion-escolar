@@ -1,6 +1,7 @@
 package com.colegio.gestionescolar.modules.auth.infrastructure.persistence.entity;
 
 import com.colegio.gestionescolar.modules.menu.infrastructure.persistence.entity.MenuEntity;
+import com.colegio.gestionescolar.shared.enums.StatusEnum;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -27,9 +28,10 @@ public class RoleEntity {
     @Column(length = 150)
     private String description;
 
-    @Column(nullable = false)
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 20)
     @Builder.Default
-    private Boolean active = true;
+    private StatusEnum status = StatusEnum.ACTIVE;
 
     @ManyToMany(mappedBy = "roles", fetch = FetchType.LAZY)
     @Builder.Default

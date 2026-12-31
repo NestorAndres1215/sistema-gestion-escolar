@@ -1,6 +1,6 @@
 package com.colegio.gestionescolar.shared.security.user;
 
-import com.colegio.gestionescolar.modules.auth.domain.enums.StateEnum;
+import com.colegio.gestionescolar.shared.enums.StateEnum;
 import com.colegio.gestionescolar.modules.auth.domain.model.User;
 import lombok.Getter;
 import lombok.NonNull;

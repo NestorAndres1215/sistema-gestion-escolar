@@ -2,7 +2,7 @@
 package com.colegio.gestionescolar.modules.auth.application.mapper;
 
 import com.colegio.gestionescolar.modules.auth.application.dto.response.SessionResponse;
-import com.colegio.gestionescolar.modules.auth.domain.enums.StateEnum;
+import com.colegio.gestionescolar.shared.enums.StateEnum;
 import com.colegio.gestionescolar.modules.auth.domain.model.Session;
 import com.colegio.gestionescolar.modules.auth.domain.model.User;
 import org.springframework.stereotype.Component;

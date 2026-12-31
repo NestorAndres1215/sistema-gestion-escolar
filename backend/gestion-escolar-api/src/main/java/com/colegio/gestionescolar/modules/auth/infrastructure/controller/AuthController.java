@@ -54,11 +54,11 @@ public class AuthController {
         );
     }
 
-    @PostMapping("/logout/{sessionId}")
+    @PostMapping("/logout")
     public ResponseEntity<Void> logout(
-            @PathVariable Long sessionId) {
+            @CookieValue("jwt") String token) {
 
-        authUseCase.logout(sessionId);
+        authUseCase.logout(token);
 
         return ResponseEntity.noContent().build();
     }

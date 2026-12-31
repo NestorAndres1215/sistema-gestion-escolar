@@ -16,7 +16,6 @@ public interface AuthUseCase {
 
     TokenResponse refresh(String refreshToken);
 
-    void logout(Long sessionId);
-
+     void logout(String token);
     UserResponse profile(String username);
 }

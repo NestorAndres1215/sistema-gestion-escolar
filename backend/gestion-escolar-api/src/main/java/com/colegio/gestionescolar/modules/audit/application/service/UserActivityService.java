@@ -6,7 +6,7 @@ import com.colegio.gestionescolar.modules.audit.application.mapper.UserActivityM
 import com.colegio.gestionescolar.modules.audit.domain.model.UserActivity;
 import com.colegio.gestionescolar.modules.audit.domain.port.repository.UserActivityRepositoryPort;
 import com.colegio.gestionescolar.modules.audit.domain.port.usecase.UserActivityUseCase;
-import com.colegio.gestionescolar.modules.auth.domain.enums.StateEnum;
+import com.colegio.gestionescolar.shared.enums.StateEnum;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;

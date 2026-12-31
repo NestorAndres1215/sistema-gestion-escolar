@@ -34,7 +34,7 @@ public class MenuService implements MenuUseCase {
     public List<MenuResponse> findAllWithChildren(List<String> roles) {
 
         String cacheKey = buildCacheKey(roles);
-
+/*
         List<MenuResponse> cachedMenus = redisPort.findList(
                 cacheKey,
                 MenuResponse.class
@@ -42,7 +42,7 @@ public class MenuService implements MenuUseCase {
 
         if (cachedMenus != null) {
             return cachedMenus;
-        }
+        }*/
 
         List<Menu> menus = menuRepositoryPort.findAllWithChildren();
 
@@ -58,7 +58,7 @@ public class MenuService implements MenuUseCase {
                 .map(menuResponseMapper::toResponse)
                 .toList();
 
-        redisPort.saveList(cacheKey, responses, CACHE_EXPIRATION);
+      //  redisPort.saveList(cacheKey, responses, CACHE_EXPIRATION);
 
         return responses;
     }

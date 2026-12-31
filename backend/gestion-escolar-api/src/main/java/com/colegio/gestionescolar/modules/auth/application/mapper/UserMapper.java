@@ -51,4 +51,18 @@ public class UserMapper {
         user.setUpdatedAt(LocalDateTime.now());
     }
 
+
+    public User toDomain(UserResponse response) {
+        if (response == null) {
+            return null;
+        }
+
+        return User.builder()
+                .id(response.id())
+                .username(response.username())
+                .email(response.email())
+                .createdAt(response.createdAt())
+                .updatedAt(response.updatedAt())
+                .build();
+    }
 }

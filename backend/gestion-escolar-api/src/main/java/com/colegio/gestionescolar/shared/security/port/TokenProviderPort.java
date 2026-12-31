@@ -7,6 +7,8 @@ public interface TokenProviderPort {
 
     String extractUserId(String token);
 
+    Long extractSessionId(String token);
+
     boolean validateToken(String token, String userId);
 
 }

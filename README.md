@@ -11,6 +11,9 @@ Plataforma web para la administración integral de una institución educativa, o
 | Base de datos             | MySQL                |
 | Caché                     | Redis                |
 | Almacenamiento de objetos | MinIO                |
+| Envío de correos          | Spring Mail · SMTP   |
+| Plantillas de correo      | Thymeleaf             |
+| Generación de documentos  | OpenPDF              |
 | Seguridad                 | Spring Security      |
 | Autenticación             | JWT                  |
 | Cifrado de contraseñas    | BCrypt               |
@@ -22,31 +25,36 @@ Plataforma web para la administración integral de una institución educativa, o
 
 El sistema se organiza bajo una arquitectura hexagonal, promoviendo la separación de responsabilidades, el desacoplamiento de componentes y la mantenibilidad del código.
 
-```text
+\`\`\`text
 ┌─────────────────────────────┐
 │          Frontend          │
 │       Angular / TS         │
 └──────────────┬──────────────┘
                │ HTTP / REST
-┌──────────────▼──────────────┐
-│          Backend           │
-│         Spring Boot        │
-│                            │
-│  ┌──────────────────────┐  │
-│  │   Domain             │  │
-│  │   Application        │  │
-│  │   Infrastructure     │  │
-│  └──────────────────────┘  │
-└───────┬────────┬───────────┘
-        │        │
-   ┌────▼───┐ ┌──▼─────┐ ┌────────┐
-   │ MySQL  │ │ Redis  │ │ MinIO  │
-   └────────┘ └────────┘ └────────┘
-```
+┌──────────────▼────────────────┐
+│          Backend              │
+│         Spring Boot           │
+│                               │
+│  ┌──────────────────────┐     │
+│  │       Domain         │     │
+│  │     Application      │     │
+│  │   Infrastructure     │     │
+│  └──────────────────────┘     │
+│                               │
+│  ┌──────────┐ ┌─────────┐     │
+│  │  Email   │ │   PDF   │     │
+│  │  SMTP    │ │ OpenPDF │     │
+│  └──────────┘ └─────────┘     │
+└───────┬────────┬──────────┬───┘
+        │        │          │
+   ┌────▼───┐ ┌──▼────┐ ┌───▼───┐
+   │ MySQL  │ │ Redis │ │ MinIO │
+   └────────┘ └───────┘ └───────┘
+\`\`\`
 
 ## Estructura del proyecto
 
-```text
+\`\`\`text
 sistema-gestion-escolar/
 │
 ├── backend/
@@ -65,16 +73,16 @@ sistema-gestion-escolar/
 │
 ├── .gitignore
 └── README.md
-```
+\`\`\`
 
 ## Infraestructura
 
 Redis y MinIO se gestionan mediante Docker Compose, centralizando la configuración y administración de los servicios.
 
-| Servicio | Tecnología            | Puerto      | Persistencia |
-| -------- | --------------------- | ----------- | ------------ |
-| Redis    | Redis 7 Alpine        | 6379        | `redis_data` |
-| MinIO    | S3 Compatible Storage | 9000 / 9001 | `minio_data` |
+| Servicio | Tecnología            | Puerto       | Persistencia |
+| -------- | --------------------- | ------------ | ------------ |
+| Redis    | Redis 7 Alpine        | 6379         | `redis_data` |
+| MinIO    | S3 Compatible Storage | 9000 / 9001  | `minio_data` |
 
 ### Redis
 
@@ -100,14 +108,20 @@ Almacenamiento de objetos compatible con S3, destinado a la gestión de document
 
 Archivo: `infraestructura/.env`
 
-```env
+\`\`\`env
 # Redis
 REDIS_PASSWORD=tu_password_redis
 
 # MinIO
 MINIO_ACCESS_KEY=storage_admin
 MINIO_SECRET_KEY=storage_password_123
-```
+
+# Email
+MAIL_HOST=smtp.gmail.com
+MAIL_PORT=587
+MAIL_USERNAME=correo@example.com
+MAIL_PASSWORD=tu_password_smtp
+\`\`\`
 
 Las credenciales deben ser reemplazadas por valores seguros en entornos de producción.
 
@@ -115,27 +129,27 @@ Las credenciales deben ser reemplazadas por valores seguros en entornos de produ
 
 Desde la raíz del proyecto:
 
-```bash
+\`\`\`bash
 docker compose -f infraestructura/docker-compose.yml up -d
-```
+\`\`\`
 
 Verificar los servicios:
 
-```bash
+\`\`\`bash
 docker compose -f infraestructura/docker-compose.yml ps
-```
+\`\`\`
 
 Consultar logs:
 
-```bash
+\`\`\`bash
 docker compose -f infraestructura/docker-compose.yml logs -f
-```
+\`\`\`
 
 Detener los servicios:
 
-```bash
+\`\`\`bash
 docker compose -f infraestructura/docker-compose.yml down
-```
+\`\`\`
 
 Los volúmenes persistentes se conservan al detener los contenedores.
 
@@ -157,7 +171,7 @@ La seguridad del sistema se implementa mediante Spring Security y JWT, incorpora
 
 ### Flujo de autenticación
 
-```text
+\`\`\`text
 Angular
    │
    ▼
@@ -183,7 +197,7 @@ Cookies HttpOnly
    │
    ▼
 Acceso a recursos protegidos
-```
+\`\`\`
 
 ## Backend
 
@@ -199,6 +213,33 @@ El backend expone una API REST para la gestión de las funcionalidades del siste
 - Validación de datos.
 - Seguridad basada en JWT.
 - Documentación mediante Swagger / OpenAPI.
+
+## Servicio de correo electrónico
+
+El sistema incorpora un servicio de envío de correos electrónicos mediante SMTP, integrado con Spring Boot para automatizar las comunicaciones con los usuarios de la institución educativa.
+
+### Características
+
+- Envío de correos electrónicos mediante SMTP.
+- Integración con Spring Mail.
+- Plantillas HTML mediante Thymeleaf.
+- Envío de correos de bienvenida.
+- Envío de códigos de verificación.
+- Recuperación de contraseñas mediante correo electrónico.
+- Configuración mediante variables de entorno.
+
+## Generación de documentos PDF
+
+El sistema incorpora un servicio de generación de documentos PDF mediante OpenPDF, permitiendo crear documentos estructurados a partir de la información almacenada en el sistema.
+
+### Características
+
+- Generación dinámica de documentos PDF.
+- Integración con OpenPDF.
+- Creación de documentos con información del sistema.
+- Diseño y formato de documentos.
+- Generación de reportes.
+- Integración con los módulos del backend.
 
 ## Frontend
 
@@ -244,9 +285,9 @@ La documentación de los endpoints se genera mediante Swagger / OpenAPI.
 
 ### 1. Iniciar infraestructura
 
-```bash
+\`\`\`bash
 docker compose -f infraestructura/docker-compose.yml up -d
-```
+\`\`\`
 
 ### 2. Configurar variables de entorno
 
@@ -256,53 +297,27 @@ Configurar las variables requeridas por el backend en el archivo `.env` correspo
 
 Desde el directorio `backend/gestion-escolar-api`:
 
-```bash
+\`\`\`bash
 ./mvnw spring-boot:run
-```
+\`\`\`
 
 ### 4. Ejecutar frontend
 
 Desde el directorio `frontend/gestion-escolar-web`:
 
-```bash
+\`\`\`bash
 npm install
 ng serve
-```
+\`\`\`
 
 El frontend estará disponible en:
 
-```text
+\`\`\`text
 http://localhost:4200
-```
-
-## Configuración de Git
-
-Las credenciales y archivos de configuración sensibles no deben incluirse en el repositorio.
-
-Ejemplo de `.gitignore`:
-
-```gitignore
-# Environment
-.env
-.env.*
-
-# Java / Maven
-target/
-
-# Angular / Node
-node_modules/
-dist/
-
-# IDE
-.idea/
-.vscode/
-*.iml
-
-# Logs
-*.log
-```
+\`\`\`
 
 ---
 
-**Sistema de Gestión Escolar**  
+**Sistema de Gestión Escolar**
+
 Plataforma desarrollada con Java, Spring Boot y Angular.
