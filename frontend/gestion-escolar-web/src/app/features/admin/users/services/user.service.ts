@@ -24,7 +24,7 @@ export class UserService {
       params = params.set('search', search);
     }
 
-    return this.http.get<PageResponse<UserResponse>>(`${this.backendUrl}/users`, { params });
+    return this.http.get<PageResponse<UserResponse>>(`${this.backendUrl}`, { params });
   }
 
   search(search?: string): Observable<UserResponse[]> {

@@ -33,7 +33,7 @@ export class UserListComponent {
   readonly columns: TableColumn[] = [
     { key: 'username', label: 'Usuario', sortable: true },
     { key: 'email', label: 'Correo', sortable: true },
-    { key: 'role', label: 'Rol', sortable: true },
+    { key: 'roles', label: 'Rol', sortable: true },
     { key: 'status', label: 'Estado', width: '120px' },
   ];
 
@@ -51,11 +51,15 @@ export class UserListComponent {
       ),
     );
 
-    this.users.set(response.content);
+  this.users.set(
+    response.content.map(user => ({
+      ...user,
+      roles: Array.from(user.roles).join(', ') as unknown as Set<string>,
+    })),
+  );
 
     this.totalItems.set(response.totalElements);
   }
-
   onSearch(term: string): void {
     this.searchTerm.set(term);
     this.currentPage.set(1);
