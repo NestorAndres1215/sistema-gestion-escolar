@@ -1,0 +1,68 @@
+.results-column h5 {
+  color: var(--color-texto-primario);
+  font-family: var(--letra-principal);
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 1.5rem 0 0.75rem;
+}
+
+.results-column > p {
+  color: var(--color-texto-secundario);
+  font-family: var(--letra-principal);
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+
+.search-result-container {
+  position: relative;
+}
+/* Columna de botones X (esquina superior derecha) */
+.remove-actions {
+  --alto-tarjeta: 104px;
+  --espacio: 12px;
+  --boton: 22px;
+
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--alto-tarjeta) + var(--espacio) - var(--boton));
+  z-index: 2;
+}
+
+/* Botón X */
+.btn-remove {
+  width: var(--boton);
+  height: var(--boton);
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid #d0d7e5;
+  border-radius: 50%;
+  background: #fff;
+  color: #6b7a90;
+  box-shadow: 0 2px 6px rgba(27, 58, 107, 0.15);
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s, transform 0.2s;
+}
+
+.btn-remove:hover {
+  background: #d93025;
+  border-color: #d93025;
+  color: #fff;
+  transform: scale(1.1);
+}
+
+.btn-remove:focus-visible {
+  outline: 2px solid #1b3a6b;
+  outline-offset: 2px;
+}
+
+/* Icono */
+.btn-remove mat-icon {
+  width: 14px;
+  height: 14px;
+  font-size: 14px;
+  line-height: 14px;
+}

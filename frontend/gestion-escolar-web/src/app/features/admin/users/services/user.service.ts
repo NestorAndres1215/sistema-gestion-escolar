@@ -1,4 +1,5 @@
-import { inject, Injectable, Service } from '@angular/core';
+
+import { inject, Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
@@ -7,7 +8,9 @@ import { PasswordRequest } from '../../../../features/auth/models/password-reque
 import { environment } from '../../../../../environments/environment';
 import { PageResponse } from '../../../../core/models/page-response.model';
 
-@Service()
+@Injectable({
+  providedIn: 'root',
+})
 export class UserService {
   private readonly http = inject(HttpClient);
   private readonly backendUrl = `${environment.apiUrl}/users`;
@@ -18,13 +21,16 @@ export class UserService {
     size: number = 10,
     search?: string,
   ): Observable<PageResponse<UserResponse>> {
-    let params = new HttpParams().set('status', status).set('page', page).set('size', size);
+    let params = new HttpParams()
+      .set('status', status)
+      .set('page', page)
+      .set('size', size);
 
     if (search) {
       params = params.set('search', search);
     }
 
-    return this.http.get<PageResponse<UserResponse>>(`${this.backendUrl}`, { params });
+    return this.http.get<PageResponse<UserResponse>>(this.backendUrl, { params });
   }
 
   search(search?: string): Observable<UserResponse[]> {
@@ -34,7 +40,7 @@ export class UserService {
       params = params.set('search', search);
     }
 
-    return this.http.get<UserResponse[]>(`${this.backendUrl}/users/search`, { params });
+    return this.http.get<UserResponse[]>(`${this.backendUrl}/search`, { params });
   }
 
   save(email: string, username: string, password: string, role: string): Observable<UserResponse> {
@@ -52,13 +58,16 @@ export class UserService {
   }
 
   findByEmail(email: string): Observable<UserResponse> {
-    return this.http.get<UserResponse>(`${this.backendUrl}/email/${email}`, {
-      withCredentials: true,
-    });
+    return this.http.get<UserResponse>(
+      `${this.backendUrl}/email/${encodeURIComponent(email)}`,
+      { withCredentials: true },
+    );
   }
 
   findById(id: number): Observable<UserResponse> {
-    return this.http.get<UserResponse>(`${this.backendUrl}/${id}`, { withCredentials: true });
+    return this.http.get<UserResponse>(`${this.backendUrl}/${id}`, {
+      withCredentials: true,
+    });
   }
 
   changePassword(id: number, request: PasswordRequest): Observable<UserResponse> {
@@ -75,6 +84,35 @@ export class UserService {
 
   deactivate(id: number): Observable<void> {
     return this.http.patch<void>(`${this.backendUrl}/${id}/deactivate`, null, {
+      withCredentials: true,
+    });
+  }
+
+  // Historial de usuarios consultados
+
+  addToSearchHistory(userId: number): Observable<void> {
+  return this.http.post<void>(
+    `${this.backendUrl}/search-history/${userId}`,
+    null,
+    { withCredentials: true },
+  );
+}
+
+  getSearchHistory(): Observable<UserResponse[]> {
+    return this.http.get<UserResponse[]>(`${this.backendUrl}/search-history`, {
+      withCredentials: true,
+    });
+  }
+
+  removeFromSearchHistory(userId: number): Observable<void> {
+    return this.http.delete<void>(
+      `${this.backendUrl}/search-history/${userId}`,
+      { withCredentials: true },
+    );
+  }
+
+  clearSearchHistory(): Observable<void> {
+    return this.http.delete<void>(`${this.backendUrl}/search-history`, {
       withCredentials: true,
     });
   }

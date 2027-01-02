@@ -1,7 +1,9 @@
+
 <button
   class="app-btn"
   [class]="'variant-' + variant() + ' shape-' + shape()"
   [matTooltip]="tooltip()"
+  [disabled]="disabled()"
   (click)="onClick()"
 >
   @if (icon() && iconPosition() === 'left') {

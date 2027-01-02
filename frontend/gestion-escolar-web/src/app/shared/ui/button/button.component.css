@@ -80,3 +80,8 @@
     transform: rotate(360deg);
   }
 }
+.app-btn:disabled {
+  cursor: not-allowed;
+  filter: saturate(0.5) brightness(0.7);
+}
+

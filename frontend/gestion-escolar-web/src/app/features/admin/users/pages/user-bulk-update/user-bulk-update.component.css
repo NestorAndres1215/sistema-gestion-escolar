@@ -1,0 +1,140 @@
+.bulk-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  background-color: var(--color-bg-card);
+  border: 1px solid var(--color-principal);
+  border-radius: 16px;
+  padding: 16px 20px;
+  margin-bottom: 16px;
+}
+
+.bulk-card__info {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.bulk-card__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--color-principal);
+  color: var(--color-secundario);
+  flex-shrink: 0;
+}
+
+.bulk-card__icon mat-icon {
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+}
+
+.bulk-card__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.bulk-card__count {
+  color: var(--color-texto-primario);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.bulk-card__clear {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: none;
+  border: none;
+  color: var(--color-texto-secundario);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+  width: fit-content;
+}
+
+.bulk-card__clear mat-icon {
+  font-size: 14px;
+  width: 14px;
+  height: 14px;
+}
+
+.bulk-card__clear:hover {
+  color: var(--color-principal);
+  text-decoration: underline;
+}
+
+@media (max-width: 640px) {
+  .bulk-card {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+.select-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  background-color: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  padding: 14px 20px;
+  margin-bottom: 16px;
+}
+
+.select-card__info {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.select-card__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--color-principal);
+  color: var(--color-secundario);
+  flex-shrink: 0;
+}
+
+.select-card__icon mat-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+}
+
+.select-card__text {
+  color: var(--color-texto-primario);
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.select-card__actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+@media (max-width: 640px) {
+  .select-card {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .select-card__actions {
+    justify-content: center;
+  }
+}

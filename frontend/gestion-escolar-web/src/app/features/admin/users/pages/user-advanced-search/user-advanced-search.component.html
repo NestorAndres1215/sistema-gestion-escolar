@@ -1,1 +1,57 @@
-<p>user-advanced-search works!</p>
+<div class="container">
+  <app-page-header [icon]="icon" [title]="title" [subtitle]="subtitle"></app-page-header>
+
+  <div class="my-3">
+    <app-search placeholder="Buscar por nombre o correo..." (searchChange)="onSearchChange($event)">
+    </app-search>
+  </div>
+
+  <main class="results-column mb-5">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      @if (currentQuery()) {
+        <h5>Resultados de búsqueda</h5>
+      } @else {
+        <h5>Usuarios consultados recientemente</h5>
+
+        <app-button
+          label="Limpiar historial"
+          icon="delete_sweep"
+          variant="secondary"
+          [disabled]="results().length === 0"
+          (click)="clearSearchHistory()"
+        >
+        </app-button>
+      }
+    </div>
+
+    @if (loading()) {
+      <p>Buscando usuarios...</p>
+    } @else {
+      <div class="search-result-container">
+        <app-search-result
+          [items]="results()"
+          [actions]="sessionAction"
+          (message)="onMessage($event)"
+          (viewProfile)="onViewProfile($event)"
+        >
+        </app-search-result>
+
+        @if (!currentQuery()) {
+          <div class="remove-actions">
+            @for (item of results(); track item.id) {
+              <button
+                type="button"
+                class="btn-remove"
+                title="Eliminar del historial"
+                aria-label="Eliminar del historial"
+                (click)="removeFromHistory(item)"
+              >
+                <mat-icon>close</mat-icon>
+              </button>
+            }
+          </div>
+        }
+      </div>
+    }
+  </main>
+</div>

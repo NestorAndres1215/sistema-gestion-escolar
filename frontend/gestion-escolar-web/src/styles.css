@@ -6,6 +6,7 @@
 @import "./styles/forms/select.css";
 @import "./styles/forms/input.css";
 @import "./styles/forms/form-field.css";
+@import "./styles/forms/mat-error.css";
 
 html,
 body {

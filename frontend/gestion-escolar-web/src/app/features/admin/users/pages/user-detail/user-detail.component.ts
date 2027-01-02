@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { UserResponse } from '../../models/user-response.model';
 import { ActivatedRoute } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
@@ -13,11 +13,11 @@ import { PageHeaderComponent } from '../../../../../shared/ui/page-header/page-h
   styleUrl: './user-detail.component.css',
   templateUrl: './user-detail.component.html',
 })
-export class UserDetailComponent {
+export class UserDetailComponent implements OnInit {
   private readonly route = inject(ActivatedRoute);
   private readonly userService = inject(UserService);
   readonly user = signal<UserResponse | null>(null);
-  readonly logoPreview = signal<string | null>(null);
+
   readonly icon = 'contact_page';
   readonly title = 'Detalle del usuario';
   readonly subtitle = 'Consulta la información personal y los datos de la cuenta del usuario.';
@@ -28,12 +28,13 @@ export class UserDetailComponent {
   async ngOnInit(): Promise<void> {
     this.userId.set(Number(this.route.snapshot.paramMap.get('id')));
 
-    await this.loadUsers();
+    await this.loadUser();
   }
 
-  async loadUsers(): Promise<void> {
-    const admin = await firstValueFrom(this.userService.findById(this.userId()));
-    this.user.set(admin);
+  async loadUser(): Promise<void> {
+    const user = await firstValueFrom(this.userService.findById(this.userId()));
+
+    this.user.set(user);
   }
 
   get inicial(): string {

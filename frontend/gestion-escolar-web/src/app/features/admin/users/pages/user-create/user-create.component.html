@@ -1,1 +1,192 @@
-<p>user-create works!</p>
+<div class="container mb-3">
+  <app-page-header [icon]="icon" [title]="title" [subtitle]="subtitle"></app-page-header>
+
+  <div class="info-card">
+    <form [formGroup]="registerForm" class="register-form" (ngSubmit)="operar()">
+      <div class="section-header">
+        <mat-icon>lock</mat-icon>
+        <h3>Datos de la cuenta</h3>
+      </div>
+
+      <div class="row">
+        <!-- CORREO -->
+        <div class="col-12 col-md-6">
+          <div class="field-group">
+            <label class="field-label">Correo electrónico</label>
+
+            <mat-form-field appearance="outline" class="field-input">
+              <input
+                matInput
+                type="email"
+                formControlName="email"
+                autocomplete="off"
+                placeholder="ejemplo@correo.com"
+              />
+            </mat-form-field>
+
+            @if (
+              registerForm.get('email')?.hasError('required') && registerForm.get('email')?.touched
+            ) {
+              <div class="field-error">
+                <mat-icon>error_outline</mat-icon>
+                <span>El correo electrónico es obligatorio.</span>
+              </div>
+            }
+
+            @if (
+              registerForm.get('email')?.hasError('email') && registerForm.get('email')?.touched
+            ) {
+              <div class="field-error">
+                <mat-icon>warning_amber</mat-icon>
+                <span>Ingresa un correo válido.</span>
+              </div>
+            }
+          </div>
+        </div>
+
+        <!-- USUARIO -->
+        <div class="col-12 col-md-6">
+          <div class="field-group">
+            <label class="field-label">Usuario</label>
+
+            <mat-form-field appearance="outline" class="field-input">
+              <input
+                matInput
+                formControlName="username"
+                autocomplete="off"
+                placeholder="Nombre de usuario"
+              />
+            </mat-form-field>
+
+            @if (
+              registerForm.get('username')?.hasError('required') &&
+              registerForm.get('username')?.touched
+            ) {
+              <div class="field-error">
+                <mat-icon>error_outline</mat-icon>
+                <span>El usuario es obligatorio.</span>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <!-- CONTRASEÑA -->
+        <div class="col-12 col-md-6">
+          <div class="field-group">
+            <label class="field-label">Contraseña</label>
+
+            <mat-form-field appearance="outline" class="field-input">
+              <input
+                matInput
+                [type]="hidePassword() ? 'password' : 'text'"
+                formControlName="password"
+                autocomplete="new-password"
+                placeholder="Ingresa una contraseña"
+              />
+
+              <button
+                mat-icon-button
+                matSuffix
+                type="button"
+                (click)="togglePassword()"
+                tabindex="-1"
+              >
+                <mat-icon>
+                  {{ hidePassword() ? 'visibility_off' : 'visibility' }}
+                </mat-icon>
+              </button>
+            </mat-form-field>
+
+            @if (
+              registerForm.get('password')?.hasError('required') &&
+              registerForm.get('password')?.touched
+            ) {
+              <div class="field-error">
+                <mat-icon>error_outline</mat-icon>
+                <span>La contraseña es obligatoria.</span>
+              </div>
+            }
+
+            @if (
+              registerForm.get('password')?.hasError('minlength') &&
+              registerForm.get('password')?.touched
+            ) {
+              <div class="field-error">
+                <mat-icon>warning_amber</mat-icon>
+                <span>La contraseña debe tener al menos 9 caracteres.</span>
+              </div>
+            }
+          </div>
+        </div>
+
+        <!-- CONFIRMAR CONTRASEÑA -->
+        <div class="col-12 col-md-6">
+          <div class="field-group">
+            <label class="field-label">Confirmar contraseña</label>
+
+            <mat-form-field appearance="outline" class="field-input">
+              <input
+                matInput
+                [type]="hideConfirmPassword() ? 'password' : 'text'"
+                formControlName="confirmPassword"
+                autocomplete="new-password"
+                placeholder="Repite tu contraseña"
+              />
+
+              <button
+                mat-icon-button
+                matSuffix
+                type="button"
+                (click)="toggleConfirmPassword()"
+                tabindex="-1"
+              >
+                <mat-icon>
+                  {{ hideConfirmPassword() ? 'visibility_off' : 'visibility' }}
+                </mat-icon>
+              </button>
+            </mat-form-field>
+
+            @if (
+              registerForm.get('confirmPassword')?.hasError('required') &&
+              registerForm.get('confirmPassword')?.touched
+            ) {
+              <div class="field-error">
+                <mat-icon>error_outline</mat-icon>
+                <span>Debes confirmar tu contraseña.</span>
+              </div>
+            }
+
+            @if (
+              registerForm.hasError('mismatch') && registerForm.get('confirmPassword')?.touched
+            ) {
+              <div class="field-error">
+                <mat-icon>warning_amber</mat-icon>
+                <span>Las contraseñas no coinciden.</span>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+
+      <!-- BOTONES -->
+      <div class="form-actions">
+        <app-button
+          label="Limpiar campos"
+          icon="close"
+          variant="secondary"
+          (clicked)="cancelar()"
+        ></app-button>
+
+<app-button
+  label="Registrar"
+  icon="add"
+  variant="primary"
+  [disabled]="registerForm.invalid || isSubmitting()"
+  (clicked)="operar()"
+></app-button>
+      </div>
+    </form>
+  </div>
+</div>

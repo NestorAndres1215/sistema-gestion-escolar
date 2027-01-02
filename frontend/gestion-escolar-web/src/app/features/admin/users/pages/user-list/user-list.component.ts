@@ -1,6 +1,6 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { PageHeaderComponent } from '../../../../../shared/ui/page-header/page-header.component';
-import { UserResponse } from '../../models/user-response.model';
+
 import { TableAction } from '../../../../../shared/ui/data-table/types/data-table.types';
 import { firstValueFrom } from 'rxjs';
 import { Router } from '@angular/router';
@@ -9,6 +9,7 @@ import { UserService } from '../../services/user.service';
 import { PaginationComponent } from '../../../../../shared/ui/pagination/pagination.component';
 import { DataTableComponent } from '../../../../../shared/ui/data-table/data-table.component';
 import { SearchComponent } from '../../../../../shared/ui/search/search.component';
+import { UserTableRow } from '../../models/user-table-row.model';
 
 @Component({
   imports: [DataTableComponent, PaginationComponent, PageHeaderComponent, SearchComponent],
@@ -16,11 +17,10 @@ import { SearchComponent } from '../../../../../shared/ui/search/search.componen
   styleUrl: './user-list.component.css',
   templateUrl: './user-list.component.html',
 })
-export class UserListComponent {
+export class UserListComponent implements OnInit {
   private readonly userService = inject(UserService);
   private readonly router = inject(Router);
-
-  readonly users = signal<UserResponse[]>([]);
+  readonly users = signal<UserTableRow[]>([]);
   readonly totalItems = signal(0);
   readonly currentPage = signal(1);
   readonly pageSize = signal(5);
@@ -50,13 +50,12 @@ export class UserListComponent {
         this.searchTerm(),
       ),
     );
-
-  this.users.set(
-    response.content.map(user => ({
-      ...user,
-      roles: Array.from(user.roles).join(', ') as unknown as Set<string>,
-    })),
-  );
+    this.users.set(
+      response.content.map((user) => ({
+        ...user,
+        roles: Array.from(user.roles).join(', '),
+      })),
+    );
 
     this.totalItems.set(response.totalElements);
   }
@@ -85,11 +84,11 @@ export class UserListComponent {
 
   readonly tableActions: TableAction[] = ['detail', 'edit'];
 
-  onDetail(userResponse: UserResponse): void {
+  onDetail(userResponse: UserTableRow): void {
     this.router.navigate(['/admin/usuarios', userResponse.id]);
   }
 
-  onEdit(userResponse: UserResponse): void {
+  onEdit(userResponse: UserTableRow): void {
     this.router.navigate(['/admin/usuarios', userResponse.id, 'edit']);
   }
 }
