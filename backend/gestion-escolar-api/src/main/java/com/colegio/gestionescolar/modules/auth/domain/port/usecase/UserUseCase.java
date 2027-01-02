@@ -27,4 +27,13 @@ public interface UserUseCase {
 
     void deactivate(Long id);
 
+    void addToSearchHistory(Long adminId, Long userId);
+
+    List<UserResponse> getSearchHistory(Long adminId);
+
+    void removeFromSearchHistory(Long adminId, Long userId);
+
+    void clearSearchHistory(Long adminId);
 }
+
+

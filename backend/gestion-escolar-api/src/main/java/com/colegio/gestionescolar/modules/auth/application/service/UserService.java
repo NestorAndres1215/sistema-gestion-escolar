@@ -14,7 +14,6 @@ import com.colegio.gestionescolar.modules.auth.domain.port.repository.UserReposi
 import com.colegio.gestionescolar.modules.auth.domain.port.repository.UserStatusRepositoryPort;
 import com.colegio.gestionescolar.modules.auth.domain.port.usecase.UserUseCase;
 import com.colegio.gestionescolar.shared.cache.port.RedisPort;
-import com.colegio.gestionescolar.shared.enums.StatusEnum;
 import com.colegio.gestionescolar.shared.exception.general.ResourceNotFoundException;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
@@ -24,6 +23,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.time.Duration;
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -40,18 +40,20 @@ public class UserService implements UserUseCase {
     private final RedisPort redisPort;
 
     private static final Duration CACHE_EXPIRATION = Duration.ofMinutes(30);
+    private static final Duration HISTORY_EXPIRATION = Duration.ofDays(30);
 
     private static final String CACHE_USER_BY_ID = "cache:users:id:";
     private static final String CACHE_USER_BY_EMAIL = "cache:users:email:";
+    private static final String SEARCH_HISTORY_KEY = "user:search-history:";
+
+    private static final int MAX_HISTORY_DISPLAY = 5;
 
     @Override
     public Page<UserResponse> getByStatus(String status, String search, Pageable pageable) {
-
         return userRepositoryPort
-                .getByStatus(status, search,pageable)
+                .getByStatus(status, search, pageable)
                 .map(userMapper::toResponse);
     }
-
 
     @Override
     public List<UserResponse> search(String search) {
@@ -60,7 +62,6 @@ public class UserService implements UserUseCase {
 
         if (search == null || search.isBlank()) {
             users = userRepositoryPort.findRandom(5);
-            System.out.println(users);
         } else {
             users = userRepositoryPort.search(search.trim(), 5);
         }
@@ -77,11 +78,9 @@ public class UserService implements UserUseCase {
         userValidator.validateUserDoesNotExist(email, username);
 
         Role roleModel = findRoleByName(role);
-
         UserStatus status = findUserStatusByName("ACTIVE");
 
         User user = userMapper.toDomain(email, username, password, roleModel, status);
-
         user.setPassword(passwordEncoder.encode(password));
 
         User savedUser = userRepositoryPort.save(user);
@@ -94,6 +93,7 @@ public class UserService implements UserUseCase {
     public UserResponse update(Long id, String email, String username, String role) {
 
         User existingUser = findUserById(id);
+
         userValidator.validateUserUpdate(existingUser, email, username);
 
         Role roleModel = findRoleByName(role);
@@ -102,7 +102,6 @@ public class UserService implements UserUseCase {
 
         User updatedUser = userRepositoryPort.save(existingUser);
 
-        // Caché: invalida los datos del usuario actualizado.
         invalidateUserCache(id, existingUser.getEmail(), email);
 
         return userMapper.toResponse(updatedUser);
@@ -124,13 +123,9 @@ public class UserService implements UserUseCase {
     @Transactional
     public UserResponse findByEmail(String email) {
 
-        // Caché: consulta y guarda el usuario por correo.
         String cacheKey = CACHE_USER_BY_EMAIL + email;
 
-        UserResponse cachedUser = redisPort.find(
-                cacheKey,
-                UserResponse.class
-        );
+        UserResponse cachedUser = redisPort.find(cacheKey, UserResponse.class);
 
         if (cachedUser != null) {
             return cachedUser;
@@ -151,13 +146,9 @@ public class UserService implements UserUseCase {
     @Transactional
     public UserResponse findById(Long id) {
 
-        // Caché: consulta y guarda el usuario por ID.
         String cacheKey = CACHE_USER_BY_ID + id;
 
-        UserResponse cachedUser = redisPort.find(
-                cacheKey,
-                UserResponse.class
-        );
+        UserResponse cachedUser = redisPort.find(cacheKey, UserResponse.class);
 
         if (cachedUser != null) {
             return cachedUser;
@@ -182,7 +173,6 @@ public class UserService implements UserUseCase {
 
         User updatedUser = userRepositoryPort.save(user);
 
-        // Caché: invalida los datos del usuario.
         invalidateUserCache(userId, user.getEmail(), user.getEmail());
 
         return userMapper.toResponse(updatedUser);
@@ -209,7 +199,6 @@ public class UserService implements UserUseCase {
 
         userRepositoryPort.save(user);
 
-        // Caché: invalida los datos del usuario.
         invalidateUserCache(id, user.getEmail(), user.getEmail());
     }
 
@@ -222,5 +211,86 @@ public class UserService implements UserUseCase {
     private User findUserById(Long id) {
         return userRepositoryPort.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("User not found"));
+    }
+
+    // =====================================================
+    // USER SEARCH HISTORY
+    // =====================================================
+
+    @Override
+    public void addToSearchHistory(Long adminId, Long userId) {
+
+        String key = getHistoryKey(adminId);
+
+        List<Long> history = redisPort.findList(key, Long.class);
+
+        if (history == null) {
+            history = new ArrayList<>();
+        }
+
+        // Evita duplicados.
+        history.remove(userId);
+
+        // El usuario consultado pasa al primer lugar.
+        history.add(0, userId);
+
+        // Conserva el historial completo.
+        redisPort.saveList(key, history, HISTORY_EXPIRATION);
+    }
+
+    @Override
+    public List<UserResponse> getSearchHistory(Long adminId) {
+
+        String key = getHistoryKey(adminId);
+
+        List<Long> history = redisPort.findList(key, Long.class);
+
+        if (history == null || history.isEmpty()) {
+            return List.of();
+        }
+
+        List<UserResponse> users = new ArrayList<>();
+
+        // Recupera solamente los cinco más recientes.
+        for (Long userId : history.stream()
+                .limit(MAX_HISTORY_DISPLAY)
+                .toList()) {
+
+            userRepositoryPort.findById(userId)
+                    .map(userMapper::toResponse)
+                    .ifPresent(users::add);
+        }
+
+        return users;
+    }
+
+    @Override
+    public void removeFromSearchHistory(Long adminId, Long userId) {
+
+        String key = getHistoryKey(adminId);
+
+        List<Long> history = redisPort.findList(key, Long.class);
+
+        if (history == null || history.isEmpty()) {
+            return;
+        }
+
+        history.remove(userId);
+
+        if (history.isEmpty()) {
+            redisPort.delete(key);
+            return;
+        }
+
+        redisPort.saveList(key, history, HISTORY_EXPIRATION);
+    }
+
+    @Override
+    public void clearSearchHistory(Long adminId) {
+        redisPort.delete(getHistoryKey(adminId));
+    }
+
+    private String getHistoryKey(Long adminId) {
+        return SEARCH_HISTORY_KEY + adminId;
     }
 }
